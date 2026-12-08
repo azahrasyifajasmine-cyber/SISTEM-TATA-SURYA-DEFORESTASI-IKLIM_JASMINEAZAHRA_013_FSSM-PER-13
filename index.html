@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bumi di Tengah Tata Surya: Serunya Membedah Fenomena Alam &amp; Dampak Deforestasi!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Display) & Nunito (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    // Konfigurasi palet kosmik langit malam (Stellarium & NASA 3D) + hijau rimbun hutan & emas surya
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            sans: ['Nunito', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cosmos: {
+              950: '#050816',
+              900: '#0B1128',
+              800: '#131D42',
+              700: '#1E2C63',
+            },
+            nebula: {
+              400: '#C084FC',
+              500: '#A855F7',
+              600: '#7E22CE',
+            },
+            solar: {
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            canopy: {
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+            orbitcyan: {
+              300: '#67E8F9',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Latar langit malam kosmik bergradasi dengan kedalaman tata surya */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #060A19;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(168, 85, 247, 0.24) 0%, transparent 32%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 34%),
+        radial-gradient(circle at 78% 84%, rgba(16, 185, 129, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 22% 82%, rgba(250, 204, 21, 0.14) 0%, transparent 28%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #0F172A;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animasi transisi halaman dan elemen bergerak */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 6px 0 #090D16, 0 0 14px var(--glow, rgba(56, 189, 248, 0.75));
+      }
+      50% {
+        box-shadow: 0 6px 0 #090D16, 0 0 28px var(--glow, rgba(250, 204, 21, 0.96));
+      }
+    }
+
+    @keyframes beaconBlink {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes planetAxialSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes rainFall {
+      0% { transform: translateY(-18px); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateY(44px); opacity: 0; }
+    }
+
+    @keyframes windDrift {
+      0% { transform: translateX(-16px); opacity: 0.45; }
+      50% { opacity: 1; }
+      100% { transform: translateX(22px); opacity: 0.45; }
+    }
+
+    @keyframes cloudFloat {
+      0%, 100% { transform: translateX(-8px); }
+      50% { transform: translateX(10px); }
+    }
+
+    @keyframes sunPulseWave {
+      0%, 100% { transform: scale(0.95); opacity: 0.25; }
+      50% { transform: scale(1.14); opacity: 0.55; }
+    }
+
+    @keyframes heatRise {
+      0% { transform: translateY(8px); opacity: 0; }
+      40% { opacity: 0.85; }
+      100% { transform: translateY(-28px); opacity: 0; }
+    }
+
+    @keyframes waterSeep {
+      0% { transform: translateY(-6px); opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { transform: translateY(14px); opacity: 0.35; }
+    }
+
+    .page-enter {
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-float {
+      animation: floatBob 3.5s ease-in-out infinite;
+    }
+
+    .orbit-ring-slow {
+      transform-origin: center;
+      animation: orbitSpin 28s linear infinite;
+    }
+
+    .orbit-ring-medium {
+      transform-origin: center;
+      animation: orbitSpin 17s linear infinite;
+    }
+
+    .planet-spin-core {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: planetAxialSpin 12s linear infinite;
+    }
+
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkle 2.6s ease-in-out infinite;
+    }
+
+    .rain-drop {
+      animation: rainFall 1.35s linear infinite;
+    }
+
+    .wind-line {
+      animation: windDrift 2.2s ease-in-out infinite;
+    }
+
+    .cloud-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cloudFloat 4.2s ease-in-out infinite;
+    }
+
+    .sun-pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sunPulseWave 2.2s ease-in-out infinite;
+    }
+
+    .heat-wave-rise {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heatRise 2.1s ease-in-out infinite;
+    }
+
+    .water-seep-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waterSeep 1.8s ease-in-out infinite;
+    }
+
+    /* Variasi bentuk tombol aman (tanpa clip-path tajam yang memotong teks/hiasan) */
+    .shape-pill {
+      border-radius: 9999px;
+    }
+
+    .shape-diag-tl {
+      border-radius: 28px 12px 28px 12px;
+    }
+
+    .shape-diag-tr {
+      border-radius: 12px 28px 12px 28px;
+    }
+
+    .shape-capsule {
+      border-radius: 24px;
+    }
+
+    .shape-soft-round {
+      border-radius: 32px;
+    }
+
+    /* Gaya tombol menyala interaktif dengan efek glow, hover & tekan */
+    .btn-stellar {
+      position: relative;
+      border: 3px solid #090D16;
+      box-shadow: 0 6px 0 #090D16, 0 0 15px var(--glow, rgba(56, 189, 248, 0.72));
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.18s ease;
+    }
+
+    .btn-stellar:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 9px 0 #090D16, 0 0 28px var(--glow, rgba(250, 204, 21, 0.96));
+      filter: brightness(1.06);
+    }
+
+    .btn-stellar:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 2px 0 #090D16, 0 0 12px var(--glow, rgba(56, 189, 248, 0.7));
+    }
+
+    .btn-pulse {
+      animation: glowPulse 2.4s ease-in-out infinite;
+    }
+
+    .beacon-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF, #FEF08A 50%, #FACC15 100%);
+      box-shadow: 0 0 8px #FDE047, 0 0 14px #FACC15;
+      animation: beaconBlink 1.5s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .panel-card {
+      border: 3px solid #CBD5E1;
+      box-shadow: 0 8px 0 rgba(9, 13, 22, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .panel-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 0 rgba(9, 13, 22, 0.28);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-solar-300 selection:text-slate-950">
+  <div id="app-shell" class="min-h-screen flex flex-col">
+    <!-- HEADER NAVIGASI GLOBAL -->
+    <header class="sticky top-0 z-40 bg-cosmos-900/95 backdrop-blur border-b-4 border-orbitcyan-400 shadow-lg text-white">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <!-- Tombol KEMBALI KE MARKAS (tampil di semua halaman selain Halaman Pembuka) -->
+          <button
+            id="btn-back-hq"
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.88);"
+            class="hidden btn-stellar shape-diag-tl inline-flex items-center gap-2 bg-orbitcyan-500 hover:bg-orbitcyan-400 text-slate-950 font-display font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 shrink-0 cursor-pointer"
+            aria-label="Kembali ke Markas"
+          >
+            <span class="beacon-led" style="background:#FACC15; box-shadow:0 0 8px #FDE047;"></span>
+            <span>KEMBALI KE MARKAS</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('opening')"
+            class="inline-flex items-center gap-1.5 bg-cosmos-800 hover:bg-cosmos-700 text-solar-300 font-display font-bold text-xs sm:text-sm px-3 py-2 rounded-full border-2 border-orbitcyan-400/60 cursor-pointer shrink-0 transition"
+            title="Halaman Pembuka"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-solar-400 inline-block"></span>
+            <span class="hidden md:inline">Pembuka</span>
+          </button>
+
+          <div class="truncate">
+            <span id="page-badge" class="inline-flex items-center gap-1.5 bg-nebula-600 text-solar-300 font-display font-semibold text-xs sm:text-sm px-3 py-1 rounded-full border border-nebula-400/60">
+              Halaman Pembuka
+            </span>
+          </div>
+        </div>
+
+        <!-- Pintasan Penutup & Sakelar SUARA ON/OFF -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="navigateTo('closing')"
+            class="hidden sm:inline-flex items-center gap-1.5 bg-canopy-600/30 hover:bg-canopy-600/50 text-canopy-300 font-display font-bold text-xs sm:text-sm px-3.5 py-2 shape-diag-tr border-2 border-canopy-400 cursor-pointer transition"
+            title="Penutup & Profil Pengembang"
+          >
+            <span>Penutup</span>
+          </button>
+
+          <button
+            id="btn-sound-toggle"
+            type="button"
+            onclick="toggleSound()"
+            style="--glow: rgba(250, 204, 21, 0.92);"
+            class="btn-stellar shape-pill inline-flex items-center gap-1.5 bg-solar-400 text-slate-950 font-display font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 cursor-pointer"
+            aria-label="Sakelar Suara ON atau OFF"
+          >
+            <span id="sound-led" class="beacon-led" style="background:#10B981; box-shadow:0 0 8px #34D399;"></span>
+            <span id="sound-label">SUARA ON</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- AREA UTAMA HALAMAN (LANDSCAPE WIDE STAGE) -->
+    <main id="main-stage" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col justify-center"></main>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 max-w-sm hidden">
+      <div class="bg-cosmos-900 text-white px-4 py-3 rounded-2xl shadow-2xl border-2 border-solar-400 font-bold text-sm flex items-center gap-2.5">
+        <span class="beacon-led"></span>
+        <span id="toast-text">Pesan radar</span>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-cosmos-900/95 border-t-2 border-cosmos-700 py-4 px-4 text-center text-xs sm:text-sm text-slate-300">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p class="font-bold text-orbitcyan-300">
+          Bumi di Tengah Tata Surya: Serunya Membedah Fenomena Alam &amp; Dampak Deforestasi!
+        </p>
+        <p>
+          Pengembang: <span class="font-extrabold text-solar-300">Jasmine Azahra Syifa</span> • NPM: <span class="font-extrabold text-white">25144600013</span> • Kelas: <span class="font-extrabold text-white">A6-25</span>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. DATA PLANET, FENOMENA ALAM, DEFORESTASI, GAME & KUIS
+    // =======================================================================
+    const PLANETS = [
+      {
+        id: 'merkurius',
+        name: 'Merkurius',
+        order: 'Planet ke-1 dari Matahari',
+        distance: '~57,9 juta km dari Matahari',
+        colorMain: '#94A3B8',
+        colorSec: '#64748B',
+        ring: false,
+        desc: 'Planet terkecil dan paling dekat dengan Matahari. Permukaannya penuh kawah dan perbedaan suhu siang-malamnya sangat ekstrem.',
+        fact: 'Satu kali mengelilingi Matahari (revolusi) hanya sekitar 88 hari Bumi!',
+      },
+      {
+        id: 'venus',
+        name: 'Venus',
+        order: 'Planet ke-2 dari Matahari',
+        distance: '~108,2 juta km dari Matahari',
+        colorMain: '#FBBF24',
+        colorSec: '#D97706',
+        ring: false,
+        desc: 'Diselimuti awan tebal yang memerangkap panas sehingga menjadi planet terpanas di tata surya, bahkan lebih panas dari Merkurius.',
+        fact: 'Arah rotasinya berlawanan dengan sebagian besar planet lain di tata surya.',
+      },
+      {
+        id: 'bumi',
+        name: 'Bumi',
+        order: 'Planet ke-3 dari Matahari',
+        distance: '~149,6 juta km (1 SA) dari Matahari',
+        colorMain: '#0EA5E9',
+        colorSec: '#10B981',
+        ring: false,
+        desc: 'Rumah kita tercinta! Memiliki atmosfer pelindung, air cair, suhu yang seimbang, dan hutan lebat yang menopang kehidupan serta iklim.',
+        fact: 'Rotasi Bumi (~24 jam) menimbulkan siang-malam, sedangkan revolusi (~365,25 hari) bersama kemiringan sumbu memengaruhi musim.',
+      },
+      {
+        id: 'mars',
+        name: 'Mars',
+        order: 'Planet ke-4 dari Matahari',
+        distance: '~227,9 juta km dari Matahari',
+        colorMain: '#EF4444',
+        colorSec: '#991B1B',
+        ring: false,
+        desc: 'Dijuluki Planet Merah karena debu oksida besi di permukaannya. Memiliki gunung berapi raksasa dan lembah luas.',
+        fact: 'Memiliki dua satelit alami kecil bernama Phobos dan Deimos.',
+      },
+      {
+        id: 'jupiter',
+        name: 'Jupiter',
+        order: 'Planet ke-5 dari Matahari',
+        distance: '~778,5 juta km dari Matahari',
+        colorMain: '#F59E0B',
+        colorSec: '#FEF3C7',
+        ring: false,
+        desc: 'Raksasa gas terbesar di tata surya dengan pita awan berwarna-warni dan badai raksasa Bintik Merah Besar.',
+        fact: 'Ukurannya begitu besar sehingga lebih dari seribu Bumi bisa muat di dalamnya.',
+      },
+      {
+        id: 'saturnus',
+        name: 'Saturnus',
+        order: 'Planet ke-6 dari Matahari',
+        distance: '~1,43 miliar km dari Matahari',
+        colorMain: '#FACC15',
+        colorSec: '#CA8A04',
+        ring: true,
+        desc: 'Terkenal dengan sistem cincin es dan batuan yang megah dan bercahaya seperti pada pengamatan langit malam Stellarium.',
+        fact: 'Cincin Saturnus membentang sangat lebar namun relatif tipis jika dibandingkan diameternya.',
+      },
+      {
+        id: 'uranus',
+        name: 'Uranus',
+        order: 'Planet ke-7 dari Matahari',
+        distance: '~2,87 miliar km dari Matahari',
+        colorMain: '#67E8F9',
+        colorSec: '#0284C7',
+        ring: true,
+        desc: 'Raksasa es berwarna biru kehijauan dengan sumbu rotasi yang sangat miring seolah-olah menggelinding pada orbitnya.',
+        fact: 'Memiliki cincin tipis gelap dan suhu atmosfer yang sangat dingin.',
+      },
+      {
+        id: 'neptunus',
+        name: 'Neptunus',
+        order: 'Planet ke-8 dari Matahari',
+        distance: '~4,50 miliar km dari Matahari',
+        colorMain: '#2563EB',
+        colorSec: '#1E1B4B',
+        ring: false,
+        desc: 'Planet terjauh dari Matahari di tata surya utama, berwarna biru pekat dengan hembusan angin kencang.',
+        fact: 'Membutuhkan waktu sekitar 165 tahun Bumi untuk satu kali putaran penuh mengorbit Matahari.',
+      },
+    ];
+
+    const PHENOMENA = [
+      {
+        id: 'gerak_bumi',
+        title: 'Rotasi & Revolusi Bumi',
+        tag: 'GERAK ANTARIKSA BUMI',
+        summary: 'Rotasi Bumi pada porosnya (~24 jam) menyebabkan pergantian siang dan malam serta gerak semu harian Matahari. Revolusi Bumi mengelilingi Matahari (~365,25 hari) bersama kemiringan sumbu (~23,5°) berkaitan dengan perubahan lamanya siang-malam dan pergantian musim di wilayah lintang tertentu.',
+        keyPoint: 'Di Indonesia yang berada di sekitar garis khatulistiwa, panjang siang dan malam relatif seimbang sepanjang tahun.',
+      },
+      {
+        id: 'gerhana',
+        title: 'Gerhana Matahari & Bulan',
+        tag: 'FENOMENA BAYANGAN ANTARIKSA',
+        summary: 'Gerhana terjadi ketika Matahari, Bumi, dan Bulan berada dalam posisi sejajar. Gerhana Matahari terjadi saat Bulan berada di antara Matahari dan Bumi sehingga bayangan Bulan jatuh ke Bumi. Gerhana Bulan terjadi saat Bumi berada di antara Matahari dan Bulan sehingga bayangan Bumi menutupi Bulan.',
+        keyPoint: 'Jangan menatap Gerhana Matahari secara langsung tanpa pelindung mata yang aman.',
+      },
+      {
+        id: 'hujan_air',
+        title: 'Hujan & Siklus Air',
+        tag: 'FENOMENA ATMOSFER & HIDROSFER',
+        summary: 'Panas Matahari menguapkan air dari laut, sungai, dan tumbuhan (evapotranspirasi). Uap air naik, mendingin menjadi titik-titik air atau kristal es di awan (kondensasi), lalu jatuh sebagai hujan (presipitasi) dan meresap ke tanah atau mengalir ke sungai.',
+        keyPoint: 'Hutan membantu air hujan meresap ke dalam tanah dan menjaga ketersediaan air bersih.',
+      },
+      {
+        id: 'angin_awan',
+        title: 'Angin, Awan & Cuaca',
+        tag: 'DINAMIKA UDARA BUMI',
+        summary: 'Perbedaan pemanasan permukaan Bumi oleh Matahari membuat udara bergerak dari daerah bertekanan tinggi ke tekanan rendah sehingga tercipta angin. Awan terbentuk dari uap air yang mengembun dan bergerak mengikuti arus angin.',
+        keyPoint: 'Cuaca dapat berubah dalam waktu singkat, sedangkan iklim merupakan pola cuaca jangka panjang di suatu wilayah.',
+      },
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Benda langit yang menjadi pusat tata surya dan memancarkan cahaya serta panas ke planet-planet adalah ....',
+        options: {
+          A: 'Bulan',
+          B: 'Matahari',
+          C: 'Saturnus',
+          D: 'Bintang Jatuh',
+        },
+        correct: 'B',
+        explain: 'Matahari adalah bintang pusat tata surya yang menjadi sumber cahaya dan energi panas utama.',
+      },
+      {
+        q: 'Planet di tata surya yang memiliki sistem cincin megah dan bercahaya adalah ....',
+        options: {
+          A: 'Merkurius',
+          B: 'Mars',
+          C: 'Saturnus',
+          D: 'Bumi',
+        },
+        correct: 'C',
+        explain: 'Saturnus terkenal dengan cincin es dan batuan yang sangat jelas terlihat.',
+      },
+      {
+        q: 'Peristiwa pergantian siang dan malam di Bumi terutama berkaitan dengan ....',
+        options: {
+          A: 'Rotasi Bumi pada porosnya',
+          B: 'Gerhana Bulan total',
+          C: 'Munculnya pelangi setelah hujan',
+          D: 'Penebangan pohon di hutan',
+        },
+        correct: 'A',
+        explain: 'Rotasi Bumi pada porosnya membuat bagian Bumi menghadap Matahari (siang) dan membelakanginya (malam).',
+      },
+      {
+        q: 'Gerhana Matahari terjadi ketika posisi Matahari, Bulan, dan Bumi sejajar dengan ....',
+        options: {
+          A: 'Bumi berada di antara Matahari dan Bulan',
+          B: 'Bulan berada di antara Matahari dan Bumi',
+          C: 'Matahari berada di antara Bumi dan Mars',
+          D: 'Bulan berada di belakang Neptunus',
+        },
+        correct: 'B',
+        explain: 'Saat Bulan berada di antara Matahari dan Bumi, bayangan Bulan mengarah ke Bumi sehingga terjadi gerhana Matahari.',
+      },
+      {
+        q: 'Apa yang dimaksud dengan deforestasi?',
+        options: {
+          A: 'Menanam kembali bibit pohon di lahan gundul',
+          B: 'Penebangan atau pembukaan hutan secara luas yang mengurangi tutupan pohon',
+          C: 'Mengamati planet melalui teleskop di malam hari',
+          D: 'Menyiram tanaman pot di halaman rumah',
+        },
+        correct: 'B',
+        explain: 'Deforestasi adalah hilangnya atau berkurangnya tutupan hutan secara luas akibat penebangan/pembukaan lahan.',
+      },
+      {
+        q: 'Salah satu dampak deforestasi terhadap iklim adalah ....',
+        options: {
+          A: 'Penyerapan karbon dioksida oleh pohon berkurang sehingga panas lebih mudah terperangkap',
+          B: 'Semua planet berhenti mengorbit Matahari',
+          C: 'Siang hari menjadi sepanjang 100 jam',
+          D: 'Awan menghilang selamanya dari Bumi',
+        },
+        correct: 'A',
+        explain: 'Pohon menyerap karbon dioksida; berkurangnya hutan melemahkan penyerapan karbon dan memicu kenaikan suhu.',
+      },
+      {
+        q: 'Bagaimana dampak deforestasi terhadap siklus air dan cuaca di sekitar wilayah hutan?',
+        options: {
+          A: 'Air hujan lebih banyak meresap ke akar pohon sehingga banjir selalu dicegah',
+          B: 'Penyerapan air oleh tanah menurun, aliran permukaan saat hujan deras meningkat, dan musim kering terasa lebih rawan kekeringan',
+          C: 'Air laut berubah menjadi es di seluruh permukaan',
+          D: 'Hujan tidak pernah turun lagi di seluruh dunia',
+        },
+        correct: 'B',
+        explain: 'Tanpa tutupan hutan yang baik, air hujan mudah melimpas dan tanah kurang menyimpan cadangan air.',
+      },
+      {
+        q: 'Mengapa suhu udara di kawasan yang mengalami deforestasi sering terasa lebih terik dibanding hutan lebat?',
+        options: {
+          A: 'Karena tidak ada lagi sinar Matahari di hutan lebat',
+          B: 'Karena tajuk pohon dan penguapan dari daun membantu meneduhkan serta mendinginkan udara di hutan lebat',
+          C: 'Karena hutan lebat menjauh dari Matahari',
+          D: 'Karena angin tidak pernah bertiup di tanah gundul',
+        },
+        correct: 'B',
+        explain: 'Kanopi daun dan proses transpirasi tumbuhan membantu menjaga udara tetap lebih sejuk.',
+      },
+      {
+        q: 'Tindakan nyata yang membantu mengurangi dampak deforestasi terhadap iklim adalah ....',
+        options: {
+          A: 'Membakar lahan hutan secara sembarangan',
+          B: 'Reboisasi (penanaman kembali), menjaga hutan, dan menghemat penggunaan kertas/sumber daya',
+          C: 'Menebang seluruh pohon di tepi sungai',
+          D: 'Membuang sampah ke saluran air hingga tersumbat',
+        },
+        correct: 'B',
+        explain: 'Reboisasi dan perlindungan hutan membantu memulihkan penyerapan karbon dan keseimbangan air.',
+      },
+      {
+        q: 'Mengapa Bumi dapat mendukung kehidupan makhluk hidup dibandingkan banyak planet lain?',
+        options: {
+          A: 'Memiliki jarak yang mendukung suhu air tetap cair, atmosfer pelindung, serta ekosistem seperti hutan',
+          B: 'Merupakan planet terdekat dengan Matahari yang sangat panas',
+          C: 'Tidak memiliki air maupun udara sama sekali',
+          D: 'Memiliki cincin es raksasa yang menutupi seluruh langit',
+        },
+        correct: 'A',
+        explain: 'Posisi orbit Bumi, atmosfer, air, dan ekosistem pendukung membuat kehidupan dapat berkembang.',
+      },
+    ];
+
+    // =======================================================================
+    // 2. STATE APLIKASI
+    // =======================================================================
+    const state = {
+      page: 'opening',
+      soundOn: true,
+      planetIdx: 2, // Mulai dari Bumi agar langsung relevan dengan judul
+      phenomenonIdx: 0,
+      forestMode: 'dense', // 'dense' | 'partial' | 'deforested' | 'reforested'
+      // Eksperimen 1: Orbit, Jarak & Cahaya Matahari
+      exp1OrbitZone: 'bumi', // 'dekat' | 'bumi' | 'jauh'
+      exp1SunLevel: 'normal', // 'redup' | 'normal' | 'terik'
+      exp1Paused: false,
+      exp1Log: 'Posisi orbit di Zona Bumi (149,6 juta km) dengan cahaya Matahari normal: suhu seimbang dan mendukung air cair.',
+      // Eksperimen 2: Fenomena Alam
+      exp2Phenomenon: 'hujan', // 'hujan' | 'angin' | 'gerhana_matahari' | 'gerhana_bulan'
+      exp2Intensity: 'sedang', // 'ringan' | 'sedang' | 'deras'
+      exp2Paused: false,
+      exp2Log: 'Fenomena Hujan (intensitas sedang): titik-titik air turun dari awan dan mengisi cadangan air permukaan.',
+      // Eksperimen 3: Tutupan Hutan & Iklim (Deforestasi vs Reboisasi)
+      exp3ForestPct: 80, // 10 - 95%
+      exp3Paused: false,
+      exp3ActionMsg: 'Tutupan hutan 80% (Hutan Lebat Terjaga): penyerapan karbon tinggi, suhu lebih sejuk, dan resapan air terjaga.',
+      // Game 1: Pindai Orbit & Planet
+      g1: { round: 0, score: 0, answered: false, ok: false, feedback: '' },
+      // Game 2: Tanggap Fenomena Alam!
+      g2: { round: 0, score: 0, answered: false, ok: false, feedback: '' },
+      // Game 3: Selamatkan Iklim dari Deforestasi!
+      g3: { round: 0, score: 0, answered: false, ok: false, feedback: '' },
+      // Tes Lencana (10 Soal)
+      quiz: { answers: {}, submitted: false },
+    };
+
+    // =======================================================================
+    // 3. WEB AUDIO API (EFEK SUARA TANPA FILE EKSTERNAL) & TOAST
+    // =======================================================================
+    let audioCtx = null;
+
+    function playSound(kind = 'click', pitch = 520) {
+      if (!state.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const beep = (freq, type, start, dur, vol = 0.12) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        };
+
+        if (kind === 'scan') {
+          beep(pitch, 'sine', now, 0.11, 0.12);
+          beep(pitch * 1.25, 'triangle', now + 0.08, 0.16, 0.11);
+        } else if (kind === 'correct') {
+          beep(523.25, 'triangle', now, 0.11, 0.14);
+          beep(659.25, 'triangle', now + 0.09, 0.11, 0.14);
+          beep(783.99, 'triangle', now + 0.18, 0.2, 0.15);
+        } else if (kind === 'wrong') {
+          beep(250, 'sawtooth', now, 0.13, 0.09);
+          beep(190, 'sawtooth', now + 0.09, 0.17, 0.09);
+        } else if (kind === 'victory') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            beep(f, 'triangle', now + i * 0.09, 0.24, 0.14);
+          });
+        } else {
+          beep(560, 'triangle', now, 0.07, 0.11);
+          beep(760, 'sine', now + 0.03, 0.07, 0.08);
+        }
+      } catch (e) {
+        // Lewati jika diblokir oleh kebijakan audio browser
+      }
+    }
+
+    function syncSoundUI() {
+      const lbl = document.getElementById('sound-label');
+      const led = document.getElementById('sound-led');
+      if (lbl) lbl.textContent = state.soundOn ? 'SUARA ON' : 'SUARA OFF';
+      if (led) {
+        led.style.background = state.soundOn ? '#10B981' : '#94A3B8';
+        led.style.boxShadow = state.soundOn ? '0 0 8px #34D399' : 'none';
+      }
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      syncSoundUI();
+      if (state.soundOn) {
+        playSound('scan', 620);
+        showToast('Suara radar aktif (SUARA ON)');
+      } else {
+        showToast('Suara dimatikan (SUARA OFF)');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    // =======================================================================
+    // 4. ILUSTRASI SVG BERGERAK (STELLARIUM & NASA 3D STYLE + ALAM & HUTAN)
+    // =======================================================================
+    function generateStarfieldSvg(count = 24, maxW = 520, maxH = 320) {
+      let stars = '';
+      for (let i = 0; i < count; i++) {
+        const cx = ((i * 73 + 29) % (maxW - 24)) + 12;
+        const cy = ((i * 53 + 19) % (maxH - 24)) + 12;
+        const r = (i % 3) + 1.3;
+        const fill = i % 4 === 0 ? '#FDE047' : i % 3 === 0 ? '#67E8F9' : '#FFFFFF';
+        stars += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" class="star-twinkle" style="animation-delay:${(i % 6) * 0.35}s" />`;
+      }
+      return stars;
+    }
+
+    function svgOpeningSolarStage() {
+      return `
+      <svg viewBox="0 0 540 340" class="w-full h-auto rounded-3xl shadow-inner" role="img" aria-label="Panggung langit malam dengan Matahari, orbit planet, Bumi, dan penjelajah cilik">
+        <defs>
+          <radialGradient id="deepSpaceGrad" cx="55%" cy="45%" r="65%">
+            <stop offset="0%" stop-color="#1E296B" />
+            <stop offset="55%" stop-color="#0B1128" />
+            <stop offset="100%" stop-color="#050816" />
+          </radialGradient>
+          <radialGradient id="sunCoreGrad" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#FEF08A" />
+            <stop offset="55%" stop-color="#FACC15" />
+            <stop offset="100%" stop-color="#EA580C" />
+          </radialGradient>
+          <radialGradient id="earthSphereGrad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#7DD3FC" />
+            <stop offset="45%" stop-color="#0284C7" />
+            <stop offset="100%" stop-color="#1E3A8A" />
+          </radialGradient>
+        </defs>
+
+        <rect x="0" y="0" width="540" height="340" rx="26" fill="url(#deepSpaceGrad)" />
+        ${generateStarfieldSvg(28, 540, 340)}
+
+        <!-- Matahari di Sisi Kanan-Atas & Lintasan Orbit -->
+        <circle cx="375" cy="145" r="56" fill="#FACC15" opacity="0.16" />
+        <circle cx="375" cy="145" r="38" fill="url(#sunCoreGrad)" />
+
+        <ellipse cx="375" cy="145" rx="84" ry="44" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65" />
+        <ellipse cx="375" cy="145" rx="126" ry="66" fill="none" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.72" />
+        <ellipse cx="375" cy="145" rx="154" ry="82" fill="none" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.55" />
+
+        <!-- Planet Berputar pada Orbit -->
+        <g class="orbit-ring-medium" style="transform-origin: 375px 145px;">
+          <circle cx="501" cy="145" r="13" fill="url(#earthSphereGrad)" stroke="#BAE6FD" stroke-width="1.5" />
+          <path d="M497 141 Q501 138 505 142 Q503 147 498 146 Z" fill="#34D399" />
+        </g>
+
+        <g class="orbit-ring-slow" style="transform-origin: 375px 145px;">
+          <ellipse cx="221" cy="145" rx="19" ry="7" fill="none" stroke="#FDE047" stroke-width="3" transform="rotate(-18 221 145)" />
+          <circle cx="221" cy="145" r="10" fill="#FACC15" />
+        </g>
+
+        <!-- Lapisan Hijau Hutan & Bumi di Bagian Bawah -->
+        <path d="M0 286 Q135 262 270 284 T540 276 L540 340 L0 340 Z" fill="#064E3B" />
+        <path d="M0 302 Q145 284 290 300 T540 294 L540 340 L0 340 Z" fill="#059669" />
+
+        <!-- Astronot Kecil Melayang & Mengamati Orbit -->
+        <g class="animate-float">
+          <!-- Sorot Lampu Helm Astronot -->
+          <polygon points="124,182 246,144 246,208 124,194" fill="#FEF08A" opacity="0.22" />
+          <!-- Ransel Oksigen Astronot -->
+          <rect x="64" y="212" width="22" height="44" rx="9" fill="#E2E8F0" stroke="#090D16" stroke-width="2.5" />
+          <rect x="69" y="220" width="12" height="10" rx="3" fill="#38BDF8" />
+          <!-- Baju Luar Angkasa Kecil -->
+          <path d="M80 274 C82 228 93 208 113 208 C133 208 143 228 145 274 Z" fill="#F8FAFC" stroke="#090D16" stroke-width="3" />
+          <path d="M97 224 H129 V246 H97 Z" fill="#0284C7" stroke="#090D16" stroke-width="2" />
+          <circle cx="105" cy="235" r="3" fill="#FACC15" />
+          <circle cx="113" cy="235" r="3" fill="#34D399" />
+          <circle cx="121" cy="235" r="3" fill="#F43F5E" />
+          <!-- Helm Astronot & Visor Kaca -->
+          <circle cx="113" cy="176" r="30" fill="#F8FAFC" stroke="#090D16" stroke-width="3" />
+          <rect x="96" y="160" width="35" height="24" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" />
+          <path d="M102 167 L112 178" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+          <circle cx="116" cy="173" r="2.8" fill="#FEF08A" />
+          <circle cx="124" cy="173" r="2.8" fill="#FEF08A" />
+          <path d="M116 179 Q120 182 124 179" fill="none" stroke="#FEF08A" stroke-width="2" stroke-linecap="round" />
+          <!-- Lampu Senter di Samping Helm -->
+          <circle cx="142" cy="165" r="7" fill="#FACC15" stroke="#090D16" stroke-width="2.5" />
+        </g>
+      </svg>`;
+    }
+
+    function svgRotatingPlanetCard(planet) {
+      const ringSvg = planet.ring
+        ? `<ellipse cx="140" cy="126" rx="86" ry="24" fill="none" stroke="#FDE047" stroke-width="7" opacity="0.88" transform="rotate(-16 140 126)" />
+           <ellipse cx="140" cy="126" rx="70" ry="18" fill="none" stroke="#E0F2FE" stroke-width="3" opacity="0.7" transform="rotate(-16 140 126)" />`
+        : '';
+
+      const earthContinents =
+        planet.id === 'bumi'
+          ? `<path d="M122 108 Q135 102 144 112 Q138 124 126 122 Z" fill="#34D399" />
+             <path d="M146 130 Q158 126 160 140 Q148 146 142 138 Z" fill="#10B981" />`
+          : `<path d="M116 112 Q142 104 162 118" fill="none" stroke="${planet.colorSec}" stroke-width="6" stroke-linecap="round" opacity="0.65" />
+             <path d="M112 138 Q140 148 164 132" fill="none" stroke="${planet.colorSec}" stroke-width="5" stroke-linecap="round" opacity="0.55" />`;
+
+      return `
+      <svg viewBox="0 0 280 240" class="w-full max-w-xs mx-auto rounded-2xl bg-cosmos-950 border-2 border-orbitcyan-400/50" role="img" aria-label="Ilustrasi planet ${planet.name} berputar pada poros dan orbitnya">
+        ${generateStarfieldSvg(14, 280, 240)}
+        <!-- Garis Orbit & Poros -->
+        <ellipse cx="140" cy="126" rx="104" ry="42" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45" />
+        <line x1="140" y1="24" x2="140" y2="224" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45" />
+
+        <!-- Bola Planet Berputar -->
+        <g class="planet-spin-core">
+          <circle cx="140" cy="126" r="46" fill="${planet.colorMain}" stroke="#E2E8F0" stroke-width="2" />
+          ${earthContinents}
+        </g>
+
+        ${ringSvg}
+        <text x="140" y="216" text-anchor="middle" fill="#FDE047" font-family="Fredoka" font-size="15" font-weight="bold">${planet.name.toUpperCase()}</text>
+      </svg>`;
+    }
+
+    function svgForestComparison(mode) {
+      // mode: 'dense' | 'partial' | 'deforested' | 'reforested'
+      const isDeforested = mode === 'deforested';
+      const isPartial = mode === 'partial';
+      const isReforested = mode === 'reforested';
+
+      const skyBg = isDeforested ? '#7C2D12' : isPartial ? '#1E3A5F' : '#064E3B';
+      const sunFill = isDeforested ? '#F97316' : '#FACC15';
+      const groundFill = isDeforested ? '#A16207' : '#059669';
+
+      let trees = '';
+      if (mode === 'dense') {
+        [38, 92, 146, 200, 254].forEach((x, idx) => {
+          const r = idx % 2 === 0 ? 25 : 21;
+          trees += `
+            <g class="cloud-float" style="animation-duration:${3.4 + (idx % 3) * 0.5}s; animation-delay:${idx * 0.2}s;">
+              <rect x="${x - 4}" y="142" width="8" height="28" rx="3" fill="#78350F" />
+              <circle cx="${x}" cy="130" r="${r}" fill="#10B981" stroke="#064E3B" stroke-width="2.2" />
+            </g>`;
+        });
+      } else if (isReforested) {
+        [38, 94, 150, 206, 258].forEach((x, idx) => {
+          const isYoung = idx === 1 || idx === 3;
+          trees += `
+            <g class="cloud-float" style="animation-duration:${3.2 + (idx % 2) * 0.6}s; animation-delay:${idx * 0.25}s;">
+              <rect x="${x - 3.5}" y="${isYoung ? 150 : 142}" width="7" height="${isYoung ? 20 : 28}" rx="3" fill="#78350F" />
+              <circle cx="${x}" cy="${isYoung ? 142 : 130}" r="${isYoung ? 15 : 23}" fill="#34D399" stroke="#047857" stroke-width="2" />
+            </g>`;
+        });
+      } else if (isPartial) {
+        [44, 150, 244].forEach((x, idx) => {
+          trees += `
+            <g class="cloud-float" style="animation-duration:${3.6 + idx * 0.4}s;">
+              <rect x="${x - 4}" y="144" width="8" height="26" rx="3" fill="#78350F" />
+              <circle cx="${x}" cy="132" r="${idx === 1 ? 21 : 17}" fill="#10B981" />
+            </g>`;
+        });
+        [98, 198].forEach((x) => {
+          trees += `<rect x="${x - 6}" y="156" width="12" height="14" rx="2" fill="#92400E" />`;
+        });
+      } else {
+        [52, 146, 238].forEach((x) => {
+          trees += `<rect x="${x - 6}" y="158" width="12" height="12" rx="2" fill="#78350F" />
+                    <line x1="${x}" y1="158" x2="${x - 5}" y2="150" stroke="#78350F" stroke-width="2.5" />`;
+        });
+      }
+
+      const climateMotion = isDeforested
+        ? `<path d="M72 146 Q86 132 100 146" fill="none" stroke="#FDBA74" stroke-width="2.5" stroke-linecap="round" class="heat-wave-rise" />
+           <path d="M148 146 Q162 132 176 146" fill="none" stroke="#FDBA74" stroke-width="2.5" stroke-linecap="round" class="heat-wave-rise" style="animation-delay:0.5s" />
+           <path d="M214 146 Q228 132 242 146" fill="none" stroke="#FDBA74" stroke-width="2.5" stroke-linecap="round" class="heat-wave-rise" style="animation-delay:1s" />`
+        : isPartial
+        ? `<path d="M92 146 Q104 134 116 146" fill="none" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round" class="heat-wave-rise" />
+           <path d="M192 146 Q204 134 216 146" fill="none" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round" class="heat-wave-rise" style="animation-delay:0.6s" />`
+        : `<path d="M84 172 L84 186 M80 182 L84 186 L88 182" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" class="water-seep-anim" />
+           <path d="M156 172 L156 186 M152 182 L156 186 L160 182" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" class="water-seep-anim" style="animation-delay:0.4s" />
+           <path d="M226 172 L226 186 M222 182 L226 186 L230 182" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" class="water-seep-anim" style="animation-delay:0.8s" />`;
+
+      const statusCaption =
+        mode === 'dense'
+          ? 'HUTAN LEBAT • SEJUK & AIR TERSERAP'
+          : mode === 'reforested'
+          ? 'REBOISASI • PEMULIHAN HUTAN & IKLIM'
+          : isPartial
+          ? 'TEBANG SEBAGIAN • SERAPAN MENURUN'
+          : 'DEFORESTASI • PANAS & RAWAN BANJIR';
+
+      return `
+      <svg viewBox="0 0 320 215" class="w-full h-auto rounded-2xl border-2 border-slate-800" role="img" aria-label="Ilustrasi animasi kondisi tutupan hutan dan iklim">
+        <rect x="0" y="0" width="320" height="170" fill="${skyBg}" />
+        <circle cx="274" cy="40" r="22" fill="${sunFill}" class="sun-pulse-ring" />
+        <circle cx="274" cy="40" r="15" fill="${sunFill}" />
+        <g class="cloud-float">
+          <path d="M24 44 Q46 28 72 42 Q94 36 106 50 L24 50 Z" fill="#F8FAFC" opacity="${isDeforested ? '0.4' : '0.88'}" />
+        </g>
+        ${trees}
+        <rect x="0" y="168" width="320" height="47" fill="${groundFill}" />
+        ${climateMotion}
+        <rect x="14" y="189" width="292" height="20" rx="8" fill="#090D16" opacity="0.68" />
+        <text x="160" y="202" text-anchor="middle" fill="#FEF08A" font-family="Fredoka" font-size="10" font-weight="bold">
+          ${statusCaption}
+        </text>
+      </svg>`;
+    }
+
+    function svgPhenomenonIllustration(phenomId) {
+      if (phenomId === 'gerhana') {
+        return `
+        <svg viewBox="0 0 320 215" class="w-full h-auto rounded-2xl bg-cosmos-950 border-2 border-nebula-400" role="img" aria-label="Ilustrasi bergerak Gerhana Matahari dan Gerhana Bulan">
+          ${generateStarfieldSvg(14, 320, 215)}
+          <circle cx="52" cy="95" r="26" fill="#FACC15" class="sun-pulse-ring" />
+          <circle cx="52" cy="95" r="19" fill="#FACC15" />
+          <line x1="74" y1="84" x2="225" y2="84" stroke="#FEF08A" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.7" />
+          <line x1="74" y1="106" x2="225" y2="106" stroke="#FEF08A" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.7" />
+          <g class="cloud-float" style="animation-duration:3.4s;">
+            <circle cx="136" cy="95" r="11" fill="#CBD5E1" stroke="#090D16" stroke-width="1.5" />
+            <polygon points="146,88 214,82 214,108 146,102" fill="#050816" opacity="0.65" />
+            <text x="136" y="76" text-anchor="middle" fill="#E2E8F0" font-family="Fredoka" font-size="9" font-weight="bold">BULAN</text>
+          </g>
+          <g class="planet-spin-core">
+            <circle cx="232" cy="95" r="22" fill="#0EA5E9" stroke="#BAE6FD" stroke-width="1.8" />
+            <path d="M224 88 Q232 83 238 90 Q235 99 226 97 Z" fill="#34D399" />
+          </g>
+          <text x="232" y="132" text-anchor="middle" fill="#7DD3FC" font-family="Fredoka" font-size="9.5" font-weight="bold">BUMI</text>
+          <rect x="14" y="186" width="292" height="20" rx="8" fill="#131D42" />
+          <text x="160" y="199" text-anchor="middle" fill="#FDE047" font-family="Fredoka" font-size="9.5" font-weight="bold">
+            POSISI SEJAJAR • BAYANGAN MEMBENTUK GERHANA
+          </text>
+        </svg>`;
+      }
+
+      if (phenomId === 'hujan_air') {
+        let drops = '';
+        for (let i = 0; i < 8; i++) {
+          const x = 66 + i * 24;
+          const y = 76 + (i % 2) * 10;
+          drops += `<line x1="${x}" y1="${y}" x2="${x - 4}" y2="${y + 14}" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" class="rain-drop" style="animation-delay:${i * 0.16}s" />`;
+        }
+        return `
+        <svg viewBox="0 0 320 215" class="w-full h-auto rounded-2xl bg-cosmos-950 border-2 border-orbitcyan-400" role="img" aria-label="Ilustrasi bergerak Hujan dan Siklus Air">
+          <circle cx="272" cy="42" r="20" fill="#FACC15" class="sun-pulse-ring" />
+          <circle cx="272" cy="42" r="14" fill="#FACC15" />
+          <g class="cloud-float">
+            <path d="M56 54 Q82 30 120 46 Q152 34 176 54 Q196 58 190 74 L52 74 Q40 64 56 54 Z" fill="#E2E8F0" />
+          </g>
+          ${drops}
+          <!-- Panah Penguapan Naik -->
+          <path d="M254 148 Q246 122 254 96" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" class="heat-wave-rise" />
+          <path d="M274 148 Q266 122 274 96" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" class="heat-wave-rise" style="animation-delay:0.6s" />
+          <text x="264" y="84" text-anchor="middle" fill="#FEF08A" font-family="Fredoka" font-size="8.5" font-weight="bold">PENGUAPAN</text>
+          <!-- Tanah & Laut -->
+          <rect x="0" y="156" width="215" height="59" fill="#065F46" />
+          <rect x="215" y="156" width="105" height="59" fill="#0284C7" />
+          <rect x="14" y="188" width="292" height="20" rx="8" fill="#090D16" opacity="0.72" />
+          <text x="160" y="201" text-anchor="middle" fill="#67E8F9" font-family="Fredoka" font-size="9.5" font-weight="bold">
+            PENGUAPAN → AWAN → HUJAN → RESAPAN AIR
+          </text>
+        </svg>`;
+      }
+
+      if (phenomId === 'angin_awan') {
+        return `
+        <svg viewBox="0 0 320 215" class="w-full h-auto rounded-2xl bg-cosmos-950 border-2 border-canopy-400" role="img" aria-label="Ilustrasi bergerak Angin, Awan, dan Cuaca">
+          <circle cx="52" cy="44" r="18" fill="#FACC15" class="sun-pulse-ring" />
+          <g class="cloud-float" style="animation-duration:3s;">
+            <path d="M98 46 Q120 28 150 40 Q176 30 194 48 Q208 52 204 66 L94 66 Q84 56 98 46 Z" fill="#F8FAFC" />
+          </g>
+          <path d="M44 92 Q125 78 205 92 T294 88" fill="none" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" class="wind-line" />
+          <path d="M58 114 Q140 100 220 114 T302 110" fill="none" stroke="#FDE047" stroke-width="2.6" stroke-linecap="round" class="wind-line" style="animation-delay:0.45s" />
+          <path d="M48 134 Q132 122 212 134 T290 131" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" class="wind-line" style="animation-delay:0.9s" />
+          <rect x="0" y="158" width="320" height="57" fill="#064E3B" />
+          <g class="cloud-float" style="animation-duration:2.2s;">
+            <rect x="242" y="138" width="7" height="22" rx="2" fill="#78350F" />
+            <circle cx="246" cy="130" r="16" fill="#10B981" />
+          </g>
+          <rect x="14" y="188" width="292" height="20" rx="8" fill="#090D16" opacity="0.72" />
+          <text x="160" y="201" text-anchor="middle" fill="#A7F3D0" font-family="Fredoka" font-size="9.5" font-weight="bold">
+            PERBEDAAN SUHU & TEKANAN MENGGERAKKAN ANGIN
+          </text>
+        </svg>`;
+      }
+
+      // Default: gerak_bumi (Rotasi & Revolusi Bumi)
+      return `
+      <svg viewBox="0 0 320 215" class="w-full h-auto rounded-2xl bg-cosmos-950 border-2 border-solar-400" role="img" aria-label="Ilustrasi bergerak Rotasi dan Revolusi Bumi">
+        ${generateStarfieldSvg(14, 320, 215)}
+        <ellipse cx="160" cy="98" rx="112" ry="48" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5 5" />
+        <circle cx="160" cy="98" r="28" fill="#FACC15" class="sun-pulse-ring" />
+        <circle cx="160" cy="98" r="20" fill="#FACC15" />
+        <text x="160" y="102" text-anchor="middle" fill="#090D16" font-family="Fredoka" font-size="8.5" font-weight="bold">SURYA</text>
+        <g class="orbit-ring-medium" style="transform-origin: 160px 98px;">
+          <g transform="translate(272, 98)">
+            <line x1="-8" y1="-22" x2="8" y2="22" stroke="#FDE047" stroke-width="2" />
+            <circle cx="0" cy="0" r="14" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.6" />
+            <path d="M-5 -4 Q1 -8 6 -3 Q3 4 -4 2 Z" fill="#34D399" />
+          </g>
+        </g>
+        <rect x="14" y="188" width="292" height="20" rx="8" fill="#131D42" />
+        <text x="160" y="201" text-anchor="middle" fill="#FEF08A" font-family="Fredoka" font-size="9.5" font-weight="bold">
+          ROTASI (SIANG-MALAM) & REVOLUSI MENGELILINGI SURYA
+        </text>
+      </svg>`;
+    }
+
+    function svgExp2PhenomenonCanvas(phenom, intensity) {
+      const dropCount = intensity === 'deras' ? 10 : intensity === 'sedang' ? 6 : 3;
+      let drops = '';
+      if (phenom === 'hujan') {
+        for (let i = 0; i < dropCount; i++) {
+          const x = 95 + i * 26;
+          const y = 96 + (i % 3) * 12;
+          drops += `<line x1="${x}" y1="${y}" x2="${x - 4}" y2="${y + 14}" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" class="rain-drop" style="animation-delay:${i * 0.16}s" />`;
+        }
+      }
+
+      const windSpeed = intensity === 'deras' ? '1.2s' : intensity === 'sedang' ? '2.1s' : '3.2s';
+
+      return `
+      <svg viewBox="0 0 460 195" class="w-full h-auto rounded-2xl bg-cosmos-950 border-2 border-orbitcyan-400/50" role="img" aria-label="Simulator fenomena alam">
+        ${generateStarfieldSvg(14, 460, 195)}
+        <!-- Matahari -->
+        <circle cx="72" cy="76" r="28" fill="#FACC15" />
+
+        ${
+          phenom === 'gerhana_matahari'
+            ? `<circle cx="72" cy="76" r="28" fill="#FACC15" />
+               <circle cx="84" cy="74" r="24" fill="#0B1128" />
+               <polygon points="98,74 330,136 260,156" fill="#090D16" opacity="0.55" />`
+            : phenom === 'gerhana_bulan'
+            ? `<circle cx="350" cy="74" r="26" fill="#FB923C" opacity="0.85" />
+               <path d="M336 54 A26 26 0 1 0 336 94 A20 20 0 1 1 336 54 Z" fill="#090D16" opacity="0.72" />`
+            : `<path d="M120 68 Q145 42 182 58 Q210 44 232 68 Q250 72 246 92 L116 92 Q104 82 120 68 Z" fill="#E2E8F0" />
+               ${drops}`
+        }
+
+        ${
+          phenom === 'angin'
+            ? `<path d="M110 118 Q190 104 270 118 T410 114" fill="none" stroke="#67E8F9" stroke-width="3.5" stroke-linecap="round" class="wind-line" style="animation-duration:${windSpeed}" />
+               <path d="M130 138 Q215 126 295 138 T425 135" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" class="wind-line" style="animation-duration:${windSpeed}; animation-delay:0.4s" />`
+            : ''
+        }
+
+        <!-- Permukaan Bumi & Pohon -->
+        <rect x="0" y="154" width="460" height="41" fill="#065F46" />
+        <circle cx="360" cy="144" r="16" fill="#10B981" />
+        <circle cx="395" cy="146" r="14" fill="#34D399" />
+        <text x="230" y="180" text-anchor="middle" fill="#FEF08A" font-family="Fredoka" font-size="12" font-weight="bold">
+          FENOMENA: ${phenom.replace('_', ' ').toUpperCase()} • INTENSITAS ${intensity.toUpperCase()}
+        </text>
+      </svg>`;
+    }
+
+    function svgTrophyBadge() {
+      return `
+      <svg viewBox="0 0 320 200" class="w-full max-w-xs mx-auto" role="img" aria-label="Piala Penjelajah Tata Surya dan Iklim">
+        <circle cx="160" cy="96" r="78" fill="#FACC15" opacity="0.18" />
+        <path d="M116 44 H94 C94 74 112 84 124 84" fill="none" stroke="#FACC15" stroke-width="7" stroke-linecap="round" />
+        <path d="M204 44 H226 C226 74 208 84 196 84" fill="none" stroke="#FACC15" stroke-width="7" stroke-linecap="round" />
+        <path d="M116 32 H204 V68 C204 98 184 112 160 112 C136 112 116 98 116 68 Z" fill="#FACC15" stroke="#090D16" stroke-width="3.5" />
+        <circle cx="160" cy="72" r="14" fill="#0284C7" stroke="#090D16" stroke-width="2" />
+        <path d="M153 70 Q160 66 167 72 Q162 78 155 76 Z" fill="#34D399" />
+        <rect x="150" y="112" width="20" height="22" fill="#EAB308" stroke="#090D16" stroke-width="3" />
+        <rect x="118" y="134" width="84" height="18" rx="7" fill="#10B981" stroke="#090D16" stroke-width="3" />
+        <ellipse cx="160" cy="174" rx="112" ry="18" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 5" />
+      </svg>`;
+    }
+
+    // =======================================================================
+    // 5. ROUTER & RENDERER HALAMAN (10 HALAMAN LENGKAP)
+    // =======================================================================
+    const PAGE_META = {
+      opening: { title: 'Halaman Pembuka', backHQ: false },
+      menu: { title: 'Halaman Menu Utama (Markas)', backHQ: true },
+      guide: { title: 'Halaman Panduan Radar', backHQ: true },
+      objectives: { title: 'Halaman Target Misi', backHQ: true },
+      solar: { title: 'Tata Surya & Fenomena Alam', backHQ: true },
+      deforestation: { title: 'Dampak Deforestasi pada Iklim', backHQ: true },
+      lab: { title: 'Lab Simulasi Iklim & Angkasa', backHQ: true },
+      games: { title: 'Arena Permainan', backHQ: true },
+      quiz: { title: 'Tes Lencana (10 Soal)', backHQ: true },
+      developer: { title: 'Profil Pengembang', backHQ: true },
+      closing: { title: 'Halaman Penutup', backHQ: true },
+    };
+
+    function navigateTo(pageId) {
+      if (!PAGE_META[pageId]) pageId = 'opening';
+      state.page = pageId;
+      playSound(pageId === 'closing' ? 'victory' : 'click', 560);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function launchRadar() {
+      playSound('scan', 640);
+      navigateTo('menu');
+    }
+
+    function render() {
+      syncSoundUI();
+      const meta = PAGE_META[state.page] || PAGE_META.opening;
+      const badgeEl = document.getElementById('page-badge');
+      const backBtn = document.getElementById('btn-back-hq');
+      const stageEl = document.getElementById('main-stage');
+
+      if (badgeEl) badgeEl.textContent = meta.title;
+      if (backBtn) {
+        if (meta.backHQ) backBtn.classList.remove('hidden');
+        else backBtn.classList.add('hidden');
+      }
+
+      let content = '';
+      switch (state.page) {
+        case 'opening': content = renderOpening(); break;
+        case 'menu': content = renderMainMenu(); break;
+        case 'guide': content = renderGuide(); break;
+        case 'objectives': content = renderTargets(); break;
+        case 'solar': content = renderSolarAndPhenomena(); break;
+        case 'deforestation': content = renderDeforestationClimate(); break;
+        case 'lab': content = renderSimulationLab(); break;
+        case 'games': content = renderGameArena(); break;
+        case 'quiz': content = renderBadgeQuiz(); break;
+        case 'developer': content = renderDeveloper(); break;
+        case 'closing': content = renderClosing(); break;
+        default: content = renderOpening();
+      }
+
+      if (stageEl) {
+        stageEl.innerHTML = `<div class="page-enter">${content}</div>`;
+      }
+    }
+
+    // =======================================================================
+    // 6. HALAMAN 1: HALAMAN PEMBUKA (LANDSCAPE)
+    // =======================================================================
+    function renderOpening() {
+      return `
+      <section class="bg-gradient-to-br from-orbitcyan-400 via-nebula-500 to-canopy-500 rounded-[30px] p-1.5 shadow-2xl">
+        <div class="bg-cosmos-900 text-white rounded-[25px] p-5 sm:p-8 lg:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <!-- Kiri: Identitas Misi, Judul, Subjudul & Tombol Menyala -->
+            <div class="lg:col-span-6 space-y-4 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 bg-cosmos-800 text-solar-300 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-orbitcyan-400">
+                <span class="beacon-led" style="background:#34D399; box-shadow:0 0 8px #6EE7B7;"></span>
+                <span>EKSPLORASI SAINS SD • TATA SURYA, ALAM &amp; IKLIM</span>
+              </div>
+
+              <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+                Bumi di Tengah Tata Surya
+              </h1>
+
+              <p class="font-display font-semibold text-lg sm:text-xl lg:text-2xl text-orbitcyan-300">
+                Serunya Membedah Fenomena Alam &amp; Dampak Deforestasi!
+              </p>
+
+              <p class="text-slate-200 font-bold text-sm sm:text-base leading-relaxed bg-cosmos-800/90 p-4 rounded-2xl border border-orbitcyan-400/40">
+                Jelajahi orbit tata surya beranimasi, pahami gerak Bumi, gerhana, hujan, serta angin, dan temukan bagaimana deforestasi memengaruhi iklim dan hutan kita!
+              </p>
+
+              <div class="pt-1">
+                <button
+                  type="button"
+                  onclick="launchRadar()"
+                  style="--glow: rgba(250, 204, 21, 0.98);"
+                  class="btn-stellar btn-pulse shape-pill w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-solar-400 via-solar-300 to-canopy-400 text-slate-950 font-display font-bold text-base sm:text-xl px-8 py-4 cursor-pointer"
+                >
+                  <span class="beacon-led" style="background:#7E22CE; box-shadow:0 0 10px #C084FC;"></span>
+                  <span>NYALAKAN RADAR EKSPLORASI</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kanan: Panggung Langit Malam & Tata Surya Beranimasi -->
+            <div class="lg:col-span-6 bg-cosmos-950/90 border-2 border-orbitcyan-400/40 rounded-3xl p-3 sm:p-4">
+              ${svgOpeningSolarStage()}
+            </div>
+          </div>
+        </div>
+      </section>
+      `;
+    }
+
+    // =======================================================================
+    // 7. HALAMAN 2: HALAMAN MENU UTAMA (MARKAS - 3 GUGUS ASIMETRIS)
+    // =======================================================================
+    function renderMainMenu() {
+      return `
+      <div class="space-y-5">
+        <div class="bg-cosmos-900 text-white rounded-3xl p-5 sm:p-6 border-3 border-orbitcyan-400 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="text-center md:text-left space-y-1">
+            <span class="inline-flex items-center gap-2 bg-solar-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full">
+              <span class="beacon-led" style="background:#059669; box-shadow:0 0 7px #34D399;"></span>
+              MARKAS UTAMA • TATA LETAK LANDSCAPE MENYEBAR
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white">
+              Pilih Jalur Eksplorasi di Markas!
+            </h2>
+            <p class="text-orbitcyan-300 font-bold text-xs sm:text-sm">
+              Tombol tersebar di tiga gugus dengan bentuk aman dan bervariasi agar tampilan tidak monoton.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="navigateTo('closing')"
+            style="--glow: rgba(192, 132, 252, 0.9);"
+            class="btn-stellar shape-diag-tr bg-nebula-600 text-white font-display font-bold text-xs sm:text-sm px-6 py-3 shrink-0 cursor-pointer"
+          >
+            Halaman Penutup
+          </button>
+        </div>
+
+        <!-- 3 Gugus Asimetris Landscape -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Gugus Kiri: Orbit Materi -->
+          <div class="lg:col-span-4 panel-card bg-cosmos-900 text-white rounded-3xl p-5 border-orbitcyan-400 flex flex-col justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-orbitcyan-300">GUGUS KIRI • ORBIT MATERI</span>
+              <h3 class="font-display font-bold text-xl text-white">Planet, Alam &amp; Hutan</h3>
+            </div>
+
+            <div class="space-y-3.5">
+              <button
+                type="button"
+                onclick="navigateTo('solar')"
+                style="--glow: rgba(56, 189, 248, 0.92);"
+                class="btn-stellar shape-pill w-full bg-gradient-to-r from-orbitcyan-500 to-nebula-500 text-white font-display font-bold text-sm sm:text-base py-3.5 px-5 flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-full bg-solar-300 border-2 border-slate-950 inline-block shrink-0"></span>
+                  <span>TATA SURYA &amp; ORBIT</span>
+                </span>
+                <span class="beacon-led"></span>
+              </button>
+
+              <button
+                type="button"
+                onclick="navigateTo('deforestation')"
+                style="--glow: rgba(52, 211, 153, 0.92);"
+                class="btn-stellar shape-diag-tl w-full bg-gradient-to-r from-canopy-600 to-canopy-400 text-slate-950 font-display font-bold text-sm sm:text-base py-3.5 px-5 flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-full bg-white border-2 border-slate-950 inline-block shrink-0"></span>
+                  <span>FENOMENA &amp; DEFORESTASI</span>
+                </span>
+                <span class="beacon-led" style="background:#FFFFFF; box-shadow:0 0 8px #FEF08A;"></span>
+              </button>
+            </div>
+
+            <p class="text-xs font-bold text-slate-300 bg-cosmos-800 p-3 rounded-2xl border border-orbitcyan-400/30">
+              Geser slide planet berputar, bedah fenomena alam, dan bandingkan hutan lebat dengan deforestasi.
+            </p>
+          </div>
+
+          <!-- Gugus Tengah: Pusat Kendali -->
+          <div class="lg:col-span-4 panel-card bg-cosmos-800 text-white rounded-3xl p-5 border-solar-400 flex flex-col justify-center gap-4">
+            <div class="text-center space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-solar-300">GUGUS TENGAH • PUSAT KENDALI</span>
+              <h3 class="font-display font-bold text-xl text-white">Panduan &amp; Target Misi</h3>
+            </div>
+
+            <button
+              type="button"
+              onclick="navigateTo('guide')"
+              style="--glow: rgba(250, 204, 21, 0.95);"
+              class="btn-stellar shape-pill w-full bg-solar-400 text-slate-950 font-display font-bold text-base py-3.5 px-5 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <span class="beacon-led" style="background:#059669; box-shadow:0 0 7px #34D399;"></span>
+              <span>PANDUAN RADAR</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="navigateTo('objectives')"
+              style="--glow: rgba(16, 185, 129, 0.9);"
+              class="btn-stellar shape-diag-tr w-full bg-canopy-500 text-slate-950 font-display font-bold text-base py-3.5 px-5 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <span class="beacon-led"></span>
+              <span>TARGET MISI</span>
+            </button>
+          </div>
+
+          <!-- Gugus Kanan: Wahana Uji & Evaluasi -->
+          <div class="lg:col-span-4 panel-card bg-cosmos-900 text-white rounded-3xl p-5 border-nebula-400 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-nebula-400">GUGUS KANAN • WAHANA UJI</span>
+              <h3 class="font-display font-bold text-xl text-white">Lab, Game &amp; Lencana</h3>
+            </div>
+
+            <div class="space-y-2.5">
+              <button
+                type="button"
+                onclick="navigateTo('lab')"
+                style="--glow: rgba(52, 211, 153, 0.92);"
+                class="btn-stellar shape-diag-tl w-full bg-canopy-500 text-slate-950 font-display font-bold text-sm sm:text-base py-3 px-4 flex items-center justify-between cursor-pointer"
+              >
+                <span>LAB SIMULASI IKLIM</span>
+                <span class="beacon-led"></span>
+              </button>
+
+              <button
+                type="button"
+                onclick="navigateTo('games')"
+                style="--glow: rgba(250, 204, 21, 0.95);"
+                class="btn-stellar shape-pill w-full bg-solar-400 text-slate-950 font-display font-bold text-sm sm:text-base py-3 px-4 flex items-center justify-between cursor-pointer"
+              >
+                <span>ARENA PERMAINAN</span>
+                <span class="beacon-led" style="background:#7E22CE; box-shadow:0 0 7px #C084FC;"></span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+                <button
+                  type="button"
+                  onclick="navigateTo('quiz')"
+                  style="--glow: rgba(192, 132, 252, 0.95);"
+                  class="btn-stellar shape-capsule bg-nebula-600 text-white font-display font-bold text-xs sm:text-sm py-3 px-3 text-center cursor-pointer"
+                >
+                  TES LENCANA
+                </button>
+
+                <button
+                  type="button"
+                  onclick="navigateTo('developer')"
+                  style="--glow: rgba(56, 189, 248, 0.85);"
+                  class="btn-stellar shape-diag-tr bg-cosmos-700 text-orbitcyan-300 font-display font-bold text-xs sm:text-sm py-3 px-3 text-center cursor-pointer"
+                >
+                  TIM PENGEMBANG
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 8. HALAMAN 3: HALAMAN PANDUAN RADAR
+    // =======================================================================
+    function renderGuide() {
+      const steps = [
+        { no: '1', title: 'Nyalakan Radar', text: 'Tekan tombol menyala "NYALAKAN RADAR EKSPLORASI" pada halaman pembuka untuk memulai petualangan.' },
+        { no: '2', title: 'Pilih Tombol di Markas', text: 'Klik tombol menyala pada gugus kiri, tengah, atau kanan sesuai materi atau wahana yang ingin dibuka.' },
+        { no: '3', title: 'Geser Planet & Amati Alam', text: 'Geser slide planet yang berputar, amati fenomena alam & dampak deforestasi, nyalakan SUARA ON, dan coba semua simulasi.' },
+        { no: '4', title: 'Mainkan 3 Game & Tes Lencana', text: 'Selesaikan ketiga permainan berpoin di Arena Permainan lalu kerjakan 10 soal pilihan ganda pada Tes Lencana.' },
+        { no: '5', title: 'Kembali ke Markas', text: 'Tekan tombol "KEMBALI KE MARKAS" kapan saja untuk kembali ke menu utama.' },
+      ];
+
+      return `
+      <div class="space-y-6">
+        <div class="bg-cosmos-900 text-white rounded-3xl p-6 border-3 border-solar-400 shadow-xl">
+          <span class="inline-block bg-solar-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            PETUNJUK EKSPLORASI
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Panduan Radar Penjelajah
+          </h2>
+          <p class="text-slate-300 font-bold mt-1 text-sm sm:text-base">
+            Ikuti 5 langkah berikut agar petualangan tata surya, fenomena alam, dan iklim berjalan lancar:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${steps
+            .map(
+              (s) => `
+            <div class="panel-card bg-white rounded-3xl p-5 border-orbitcyan-400 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-2xl bg-cosmos-900 text-solar-300 font-display font-bold flex items-center justify-center">
+                  ${s.no}
+                </span>
+                <span class="beacon-led" style="background:#059669; box-shadow:0 0 6px #34D399;"></span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900">${s.title}</h3>
+              <p class="text-sm font-bold text-slate-700 leading-relaxed">${s.text}</p>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <!-- Dua Tombol Navigasi Menyala dengan Bentuk & Hiasan Berbeda -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.92);"
+            class="btn-stellar shape-pill bg-orbitcyan-500 text-slate-950 font-display font-bold text-base px-7 py-3.5 inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-950 inline-block"></span>
+            <span>◀ Kembali ke Markas</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('objectives')"
+            style="--glow: rgba(52, 211, 153, 0.95);"
+            class="btn-stellar shape-diag-tl bg-canopy-500 text-slate-950 font-display font-bold text-base px-8 py-3.5 inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span>Lanjut ke Target Misi ▶</span>
+            <span class="beacon-led"></span>
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 9. HALAMAN 4: HALAMAN TARGET MISI
+    // =======================================================================
+    function renderTargets() {
+      const goals = [
+        {
+          no: '01',
+          text: 'Mengenal susunan tata surya, Matahari sebagai pusat, serta posisi dan gerak Bumi yang mendukung kehidupan.',
+          box: 'bg-white border-orbitcyan-400',
+          badge: 'bg-orbitcyan-500 text-slate-950',
+        },
+        {
+          no: '02',
+          text: 'Membedakan berbagai fenomena alam (seperti pergantian siang-malam/musim, hujan, angin, dan gerhana) secara sederhana.',
+          box: 'bg-white border-nebula-500',
+          badge: 'bg-nebula-600 text-solar-300',
+        },
+        {
+          no: '03',
+          text: 'Menjelaskan pengertian deforestasi (penebangan/pembukaan hutan secara luas) dan perannya dalam perubahan iklim.',
+          box: 'bg-white border-canopy-500',
+          badge: 'bg-canopy-600 text-white',
+        },
+        {
+          no: '04',
+          text: 'Menganalisis dampak deforestasi terhadap suhu udara, penyerapan karbon, dan siklus air/cuaca.',
+          box: 'bg-white border-solar-500',
+          badge: 'bg-solar-400 text-slate-950',
+        },
+        {
+          no: '05',
+          text: 'Menunjukkan sikap peduli menjaga hutan dan Bumi melalui aksi sederhana sehari-hari.',
+          box: 'bg-white border-canopy-600',
+          badge: 'bg-cosmos-900 text-canopy-300',
+        },
+      ];
+
+      return `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-cosmos-900 via-nebula-600 to-canopy-600 text-white rounded-3xl p-6 sm:p-8 border-3 border-solar-400 shadow-xl">
+          <span class="inline-block bg-solar-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            TUJUAN PEMBELAJARAN SD
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Target Misi Penjelajah
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Lima target utama yang akan kita capai bersama pada petualangan ini:
+          </p>
+        </div>
+
+        <div class="space-y-3.5">
+          ${goals
+            .map(
+              (g) => `
+            <div class="panel-card ${g.box} rounded-3xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${g.badge} border-2 border-slate-950 font-display font-bold text-lg sm:text-xl flex items-center justify-center shrink-0">
+                ${g.no}
+              </div>
+              <p class="font-display font-semibold text-base sm:text-xl text-slate-900 leading-snug">
+                ${g.text}
+              </p>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.88);"
+            class="btn-stellar shape-diag-tl bg-orbitcyan-500 text-slate-950 font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            KEMBALI KE MARKAS
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('solar')"
+            style="--glow: rgba(250, 204, 21, 0.95);"
+            class="btn-stellar shape-pill bg-solar-400 text-slate-950 font-display font-bold px-7 py-3 cursor-pointer"
+          >
+            Jelajahi Tata Surya &amp; Fenomena Alam ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 10. HALAMAN 5: TATA SURYA & FENOMENA ALAM (SLIDE PLANET BERPUTAR)
+    // =======================================================================
+    function renderSolarAndPhenomena() {
+      const currentPlanet = PLANETS[state.planetIdx] || PLANETS[2];
+      const currentPhenom = PHENOMENA[state.phenomenonIdx] || PHENOMENA[0];
+
+      return `
+      <div class="space-y-8">
+        <div class="bg-gradient-to-r from-cosmos-900 via-orbitcyan-600 to-nebula-600 text-white rounded-3xl p-6 sm:p-8 border-3 border-orbitcyan-400 shadow-xl">
+          <span class="inline-block bg-solar-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            MATERI 1 • STELLARIUM &amp; NASA 3D INSPIRED
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Tata Surya Berputar &amp; Fenomena Alam
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Geser slide planet yang berputar pada poros dan orbitnya, lalu bedah fenomena alam di sekitar Bumi!
+          </p>
+        </div>
+
+        <!-- BAGIAN A: SLIDE PLANET BERPUTAR INTERAKTIF -->
+        <section class="bg-cosmos-900 text-white rounded-3xl p-5 sm:p-7 border-3 border-orbitcyan-400 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-solar-300">
+              A. Slide Planet Berputar Interaktif (${state.planetIdx + 1} / ${PLANETS.length})
+            </h3>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="stepPlanet(-1)"
+                style="--glow: rgba(56, 189, 248, 0.9);"
+                class="btn-stellar shape-pill bg-orbitcyan-500 text-slate-950 font-display font-bold text-xs sm:text-sm px-4 py-2 cursor-pointer"
+              >
+                ◀ Planet Sebelumnya
+              </button>
+              <button
+                type="button"
+                onclick="stepPlanet(1)"
+                style="--glow: rgba(250, 204, 21, 0.95);"
+                class="btn-stellar shape-pill bg-solar-400 text-slate-950 font-display font-bold text-xs sm:text-sm px-4 py-2 cursor-pointer"
+              >
+                Planet Berikutnya ▶
+              </button>
+            </div>
+          </div>
+
+          <!-- Tombol Pilih Langsung Tiap Planet -->
+          <div class="flex flex-wrap gap-2">
+            ${PLANETS.map(
+              (p, idx) => `
+              <button
+                type="button"
+                onclick="selectPlanet(${idx})"
+                class="px-3.5 py-1.5 rounded-full font-display font-bold text-xs sm:text-sm border-2 cursor-pointer transition ${
+                  state.planetIdx === idx
+                    ? 'bg-solar-400 text-slate-950 border-white shadow-[0_0_12px_rgba(250,204,21,0.9)]'
+                    : 'bg-cosmos-800 text-slate-200 border-orbitcyan-400/40 hover:border-orbitcyan-300'
+                }"
+              >
+                ${p.name}
+              </button>
+            `
+            ).join('')}
+          </div>
+
+          <!-- Konten Landscape Slide Planet -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-cosmos-800/85 p-4 sm:p-6 rounded-3xl border border-orbitcyan-400/30">
+            <div class="lg:col-span-5">
+              ${svgRotatingPlanetCard(currentPlanet)}
+            </div>
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-orbitcyan-500 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full">
+                  ${currentPlanet.order}
+                </span>
+                <span class="bg-cosmos-950 text-solar-300 font-bold text-xs px-3 py-1 rounded-full border border-solar-400/40">
+                  ${currentPlanet.distance}
+                </span>
+              </div>
+              <h4 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                ${currentPlanet.name}
+              </h4>
+              <p class="text-slate-200 font-bold text-sm sm:text-base leading-relaxed">
+                ${currentPlanet.desc}
+              </p>
+              <div class="bg-cosmos-950/90 border-2 border-canopy-400/60 rounded-2xl p-3.5 text-xs sm:text-sm font-bold text-canopy-300">
+                Fakta Menarik: ${currentPlanet.fact}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN B: FENOMENA ALAM DI SEKITAR BUMI -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-nebula-500 shadow-lg space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block bg-purple-100 text-nebula-600 font-extrabold text-xs px-3 py-1 rounded-full">
+                BAGIAN B • FENOMENA ALAM
+              </span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+                Membedah Fenomena Alam di Sekitar Bumi
+              </h3>
+            </div>
+            <span class="text-xs font-extrabold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">
+              Klik tombol fenomena untuk memindai penjelasannya!
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${PHENOMENA.map(
+              (ph, idx) => `
+              <button
+                type="button"
+                onclick="selectPhenomenon(${idx})"
+                style="--glow: rgba(192, 132, 252, 0.9);"
+                class="btn-stellar shape-diag-tl p-3.5 font-display font-bold text-xs sm:text-sm text-center cursor-pointer ${
+                  state.phenomenonIdx === idx
+                    ? 'bg-nebula-600 text-solar-300'
+                    : 'bg-purple-50 text-slate-900'
+                }"
+              >
+                ${ph.title}
+              </button>
+            `
+            ).join('')}
+          </div>
+
+          <div class="bg-gradient-to-br from-sky-50 to-purple-50 border-2 border-nebula-400 rounded-3xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-5">
+              ${svgPhenomenonIllustration(currentPhenom.id)}
+            </div>
+            <div class="lg:col-span-7 space-y-2.5">
+              <span class="inline-block bg-cosmos-900 text-orbitcyan-300 font-extrabold text-xs px-3 py-1 rounded-full">
+                ${currentPhenom.tag}
+              </span>
+              <h4 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+                ${currentPhenom.title}
+              </h4>
+              <p class="text-slate-800 font-bold text-sm sm:text-base leading-relaxed">
+                ${currentPhenom.summary}
+              </p>
+              <div class="bg-white border-2 border-solar-400 rounded-2xl p-3 text-xs sm:text-sm font-bold text-slate-800">
+                Catatan Pengamatan: ${currentPhenom.keyPoint}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.88);"
+            class="btn-stellar shape-diag-tl bg-orbitcyan-500 text-slate-950 font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            KEMBALI KE MARKAS
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('deforestation')"
+            style="--glow: rgba(52, 211, 153, 0.92);"
+            class="btn-stellar shape-pill bg-canopy-500 text-slate-950 font-display font-bold px-7 py-3 cursor-pointer"
+          >
+            Lanjut ke Dampak Deforestasi pada Iklim ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    function stepPlanet(delta) {
+      state.planetIdx = (state.planetIdx + delta + PLANETS.length) % PLANETS.length;
+      playSound('scan', 440 + state.planetIdx * 40);
+      render();
+    }
+
+    function selectPlanet(idx) {
+      state.planetIdx = idx;
+      playSound('scan', 440 + idx * 40);
+      render();
+    }
+
+    function selectPhenomenon(idx) {
+      state.phenomenonIdx = idx;
+      playSound('scan', 500 + idx * 45);
+      render();
+    }
+
+    // =======================================================================
+    // 11. HALAMAN 6: DAMPAK DEFORESTASI PADA IKLIM
+    // =======================================================================
+    function renderDeforestationClimate() {
+      const modes = [
+        {
+          id: 'dense',
+          label: 'Hutan Lebat Alami',
+          btnBg: 'bg-canopy-600 text-white',
+          title: 'Wilayah Berhutan Lebat & Terjaga',
+          summary:
+            'Tajuk pohon yang rindang menyerap karbon dioksida dari udara, meneduhkan permukaan tanah, serta membantu air hujan meresap ke dalam tanah melalui akar.',
+          climateEffect:
+            'Suhu udara terasa lebih sejuk, cadangan air tanah terjaga, dan risiko banjir maupun kekeringan ekstrem dapat ditekan.',
+        },
+        {
+          id: 'partial',
+          label: 'Penebangan Sebagian',
+          btnBg: 'bg-solar-400 text-slate-950',
+          title: 'Wilayah Hutan Terbuka Sebagian',
+          summary:
+            'Sebagian pohon ditebang sehingga jarak antar tajuk melebar. Sinar Matahari mulai langsung memanaskan tanah terbuka dan daya serap karbon berkurang.',
+          climateEffect:
+            'Suhu siang hari mulai meningkat dan sebagian air hujan mengalir cepat di permukaan tanah.',
+        },
+        {
+          id: 'deforested',
+          label: 'Deforestasi Berat (Gundul)',
+          btnBg: 'bg-rose-600 text-white',
+          title: 'Wilayah Mengalami Deforestasi Luas',
+          summary:
+            'Deforestasi adalah penebangan atau pembukaan hutan secara luas sehingga tutupan pohon hilang. Tanpa pohon, penyerapan karbon dioksida menurun drastis dan gas rumah kaca lebih mudah memerangkap panas.',
+          climateEffect:
+            'Suhu udara lebih terik/panas, pola cuaca dan siklus air terganggu, limpasan air saat hujan deras meningkat (rawan banjir), serta tanah cepat kering saat kemarau.',
+        },
+        {
+          id: 'reforested',
+          label: 'Reboisasi (Tanam Kembali)',
+          btnBg: 'bg-orbitcyan-500 text-slate-950',
+          title: 'Pemulihan Hutan Melalui Reboisasi',
+          summary:
+            'Penanaman kembali bibit pohon dan perlindungan kawasan hutan memulihkan tutupan hijau secara bertahap agar fungsi penyerapan karbon dan resapan air kembali aktif.',
+          climateEffect:
+            'Iklim lokal kembali lebih sejuk dan keseimbangan siklus air perlahan pulih.',
+        },
+      ];
+
+      const activeMode = modes.find((m) => m.id === state.forestMode) || modes[0];
+
+      return `
+      <div class="space-y-7">
+        <div class="bg-gradient-to-r from-cosmos-900 via-canopy-600 to-solar-500 text-white rounded-3xl p-6 sm:p-8 border-3 border-canopy-400 shadow-xl">
+          <span class="inline-block bg-solar-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            MATERI 2 • HUTAN &amp; KESEIMBANGAN IKLIM BUMI
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Dampak Deforestasi pada Iklim
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Bandingkan kondisi hutan lebat dengan lahan yang mengalami deforestasi untuk melihat dampaknya terhadap suhu udara, karbon, dan siklus air!
+          </p>
+        </div>
+
+        <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-canopy-500 shadow-lg space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+              Perbandingan Kondisi Tutupan Hutan &amp; Iklim
+            </h3>
+            <span class="text-xs font-extrabold bg-emerald-100 text-canopy-600 px-3 py-1 rounded-full">
+              Pilih kondisi hutan untuk melihat animasi perubahannya!
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${modes
+              .map(
+                (m) => `
+              <button
+                type="button"
+                onclick="selectForestMode('${m.id}')"
+                style="--glow: rgba(52, 211, 153, 0.9);"
+                class="btn-stellar shape-diag-tl ${m.btnBg} p-3 font-display font-bold text-xs sm:text-sm text-center cursor-pointer ${
+                  state.forestMode === m.id ? 'ring-4 ring-slate-950' : 'opacity-90'
+                }"
+              >
+                ${m.label}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-50 border-2 border-canopy-400 rounded-3xl p-4 sm:p-6">
+            <div class="lg:col-span-5 bg-cosmos-950 p-3 rounded-3xl border-2 border-canopy-400/60">
+              ${svgForestComparison(activeMode.id)}
+            </div>
+            <div class="lg:col-span-7 space-y-3">
+              <span class="inline-block bg-cosmos-900 text-canopy-300 font-extrabold text-xs px-3 py-1 rounded-full">
+                HASIL PENGAMATAN IKLIM
+              </span>
+              <h4 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+                ${activeMode.title}
+              </h4>
+              <p class="text-slate-800 font-bold text-sm sm:text-base leading-relaxed">
+                ${activeMode.summary}
+              </p>
+              <div class="bg-white border-2 border-solar-400 rounded-2xl p-3.5 text-xs sm:text-sm font-bold text-slate-800">
+                Dampak terhadap Iklim &amp; Air: ${activeMode.climateEffect}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.88);"
+            class="btn-stellar shape-diag-tl bg-orbitcyan-500 text-slate-950 font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            KEMBALI KE MARKAS
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('lab')"
+            style="--glow: rgba(250, 204, 21, 0.95);"
+            class="btn-stellar shape-pill bg-solar-400 text-slate-950 font-display font-bold px-7 py-3 cursor-pointer"
+          >
+            Masuk ke Lab Simulasi Iklim ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    function selectForestMode(id) {
+      state.forestMode = id;
+      playSound(id === 'deforested' ? 'wrong' : 'scan', id === 'deforested' ? 280 : 540);
+      render();
+    }
+
+    // =======================================================================
+    // 12. HALAMAN 7: LAB SIMULASI (3 EKSPERIMEN PENUH TOMBOL INTERAKTIF)
+    // =======================================================================
+    function renderSimulationLab() {
+      return `
+      <div class="space-y-8">
+        <div class="bg-gradient-to-r from-cosmos-900 via-canopy-600 to-orbitcyan-600 text-white rounded-3xl p-6 sm:p-8 border-3 border-solar-400 shadow-xl">
+          <span class="inline-block bg-solar-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            LABORATORIUM INTERAKTIF • 3 EKSPERIMEN BERGERAK
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Lab Simulasi Orbit, Fenomena &amp; Iklim
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Amati gerak nyata pada setiap simulasi! Tekan tombol orbit, cahaya Matahari, fenomena alam, intensitas, maupun tutupan hutan untuk melihat perubahan langsung.
+          </p>
+        </div>
+
+        ${renderExp1OrbitSun()}
+        ${renderExp2PhenomenaSim()}
+        ${renderExp3ForestClimateSim()}
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.88);"
+            class="btn-stellar shape-diag-tl bg-orbitcyan-500 text-slate-950 font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            KEMBALI KE MARKAS
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('games')"
+            style="--glow: rgba(250, 204, 21, 0.95);"
+            class="btn-stellar shape-pill bg-solar-400 text-slate-950 font-display font-bold px-7 py-3 cursor-pointer"
+          >
+            Lanjut ke Arena Permainan ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    // --- EKSPERIMEN 1: SIMULATOR ORBIT, JARAK & CAHAYA MATAHARI ---
+    function renderExp1OrbitSun() {
+      const orbits = [
+        { id: 'dekat', label: 'Orbit Dalam (Dekat)', tempEst: 'Sangat Panas (~400°C)', bg: 'bg-amber-500 text-slate-950', rx: 76, ry: 38, speed: '9s' },
+        { id: 'bumi', label: 'Orbit Sedang (Bumi)', tempEst: 'Seimbang (~15°C rata-rata)', bg: 'bg-orbitcyan-500 text-slate-950', rx: 128, ry: 56, speed: '16s' },
+        { id: 'jauh', label: 'Orbit Luar (Jauh)', tempEst: 'Sangat Dingin (-150°C)', bg: 'bg-nebula-600 text-white', rx: 178, ry: 68, speed: '26s' },
+      ];
+      const suns = [
+        { id: 'redup', label: 'Cahaya Redup', bg: 'bg-slate-700 text-white', sunR: 22 },
+        { id: 'normal', label: 'Cahaya Normal', bg: 'bg-solar-400 text-slate-950', sunR: 30 },
+        { id: 'terik', label: 'Cahaya Terik', bg: 'bg-orange-600 text-white', sunR: 38 },
+      ];
+
+      const curOrbit = orbits.find((o) => o.id === state.exp1OrbitZone) || orbits[1];
+      const curSun = suns.find((s) => s.id === state.exp1SunLevel) || suns[1];
+      const pauseStyle = state.exp1Paused ? 'animation-play-state: paused;' : '';
+      const planetColor = state.exp1OrbitZone === 'dekat' ? '#F97316' : state.exp1OrbitZone === 'jauh' ? '#67E8F9' : '#0EA5E9';
+      const rayCount = state.exp1SunLevel === 'terik' ? 12 : state.exp1SunLevel === 'redup' ? 6 : 9;
+
+      let sunRaysSvg = '';
+      for (let i = 0; i < rayCount; i++) {
+        const angle = (i * 360) / rayCount;
+        sunRaysSvg += `<line x1="0" y1="-${curSun.sunR + 5}" x2="0" y2="-${curSun.sunR + 15}" stroke="#FDE047" stroke-width="3" stroke-linecap="round" transform="rotate(${angle})" />`;
+      }
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-orbitcyan-500 shadow-lg space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-sky-100 text-orbitcyan-600 font-extrabold text-xs px-3 py-1 rounded-full">
+              EKSPERIMEN 1 • SIMULASI ORBIT BERGERAK
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Simulator Orbit, Jarak &amp; Cahaya Matahari
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-cosmos-900 text-solar-300 font-display font-bold text-xs sm:text-sm">
+              Suhu: ${curOrbit.tempEst}
+            </span>
+            <button
+              type="button"
+              onclick="toggleExpPause(1)"
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-xs cursor-pointer border-2 border-orbitcyan-400"
+            >
+              ${state.exp1Paused ? '▶ Jalankan Gerak' : '❚❚ Jeda Gerak'}
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-extrabold text-slate-700">Tombol Posisi / Jarak Orbit (Mengubah Lintasan &amp; Kecepatan Orbit):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${orbits
+                .map(
+                  (o) => `
+                <button
+                  type="button"
+                  onclick="updateExp1('${o.id}', '${state.exp1SunLevel}')"
+                  style="--glow: rgba(56, 189, 248, 0.9);"
+                  class="btn-stellar shape-pill ${o.bg} py-2.5 px-3 font-display font-bold text-xs cursor-pointer ${
+                    state.exp1OrbitZone === o.id ? 'ring-4 ring-slate-950' : 'opacity-90'
+                  }"
+                >
+                  ${o.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-extrabold text-slate-700">Tombol Intensitas Cahaya Matahari (Mengubah Pancaran Sinar):</p>
+            <div class="grid grid-cols-3 gap-2">
+              ${suns
+                .map(
+                  (s) => `
+                <button
+                  type="button"
+                  onclick="updateExp1('${state.exp1OrbitZone}', '${s.id}')"
+                  style="--glow: rgba(250, 204, 21, 0.92);"
+                  class="btn-stellar shape-diag-tl ${s.bg} py-2.5 px-3 font-display font-bold text-xs cursor-pointer ${
+                    state.exp1SunLevel === s.id ? 'ring-4 ring-slate-950' : 'opacity-90'
+                  }"
+                >
+                  ${s.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cosmos-950 rounded-3xl p-4 border-2 border-orbitcyan-400/50">
+          <svg viewBox="0 0 540 210" class="w-full h-auto rounded-2xl" role="img" aria-label="Animasi planet mengelilingi Matahari sesuai jarak orbit dan intensitas cahaya">
+            ${generateStarfieldSvg(18, 540, 210)}
+            <!-- Lintasan Orbit Aktif -->
+            <ellipse cx="270" cy="105" rx="${curOrbit.rx}" ry="${curOrbit.ry}" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="6 5" />
+
+            <!-- Matahari Berdenyut & Berputar -->
+            <g transform="translate(270, 105)">
+              <circle cx="0" cy="0" r="${curSun.sunR + 16}" fill="#FACC15" class="sun-pulse-ring" style="${pauseStyle}" />
+              <g class="planet-spin-core" style="${pauseStyle}">
+                ${sunRaysSvg}
+              </g>
+              <circle cx="0" cy="0" r="${curSun.sunR}" fill="#FACC15" stroke="#FEF08A" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" fill="#090D16" font-family="Fredoka" font-size="10" font-weight="bold">SURYA</text>
+            </g>
+
+            <!-- Planet Mengorbit Matahari Secara Nyata -->
+            <g style="transform-origin: 270px 105px; animation: orbitSpin ${curOrbit.speed} linear infinite; ${pauseStyle}">
+              <g transform="translate(${270 + curOrbit.rx}, 105)">
+                <circle cx="0" cy="0" r="15" fill="${planetColor}" stroke="#FFFFFF" stroke-width="2" />
+                <path d="M-5 -4 Q1 -8 6 -3 Q3 3 -4 2 Z" fill="#34D399" opacity="0.85" />
+                <text x="0" y="-21" text-anchor="middle" fill="#FDE047" font-family="Fredoka" font-size="10" font-weight="bold">
+                  ${state.exp1OrbitZone === 'dekat' ? 'ORBIT DALAM' : state.exp1OrbitZone === 'jauh' ? 'ORBIT LUAR' : 'BUMI'}
+                </text>
+              </g>
+            </g>
+
+            <text x="270" y="196" text-anchor="middle" fill="#7DD3FC" font-family="Nunito" font-size="12" font-weight="bold">
+              ${state.exp1OrbitZone === 'dekat' ? 'Lintasan pendek = waktu orbit lebih cepat & panas Matahari sangat kuat' : state.exp1OrbitZone === 'jauh' ? 'Lintasan jauh = waktu orbit lebih lama & pancaran panas lebih sedikit' : 'Jarak seimbang = suhu mendukung air cair dan kehidupan'}
+            </text>
+          </svg>
+        </div>
+
+        <p class="text-xs sm:text-sm font-bold text-slate-800 bg-sky-50 p-3.5 rounded-2xl border border-orbitcyan-300">
+          ${state.exp1Log}
+        </p>
+      </section>
+      `;
+    }
+
+    function updateExp1(orbitId, sunId) {
+      state.exp1OrbitZone = orbitId;
+      state.exp1SunLevel = sunId;
+      state.exp1Paused = false;
+      state.exp1Log = `Posisi orbit "${orbitId}" dengan cahaya Matahari "${sunId}" dipindai: jarak orbit dan energi cahaya memengaruhi kecepatan lintasan serta penerimaan panas di permukaan planet.`;
+      playSound('scan', 440 + sunId.length * 45);
+      render();
+    }
+
+    // --- EKSPERIMEN 2: SIMULATOR FENOMENA ALAM ---
+    function renderExp2PhenomenaSim() {
+      const phens = [
+        { id: 'hujan', label: 'Hujan & Siklus Air', bg: 'bg-orbitcyan-500 text-slate-950' },
+        { id: 'angin', label: 'Angin & Arus Udara', bg: 'bg-canopy-500 text-slate-950' },
+        { id: 'gerhana_matahari', label: 'Gerhana Matahari', bg: 'bg-solar-400 text-slate-950' },
+        { id: 'gerhana_bulan', label: 'Gerhana Bulan', bg: 'bg-nebula-600 text-white' },
+      ];
+      const intens = [
+        { id: 'ringan', label: 'Ringan' },
+        { id: 'sedang', label: 'Sedang' },
+        { id: 'deras', label: 'Deras / Kuat' },
+      ];
+
+      const pauseStyle = state.exp2Paused ? 'animation-play-state: paused;' : '';
+      const dropCount = state.exp2Intensity === 'deras' ? 12 : state.exp2Intensity === 'sedang' ? 7 : 4;
+      const fallDur = state.exp2Intensity === 'deras' ? '0.85s' : state.exp2Intensity === 'sedang' ? '1.35s' : '2.1s';
+      const windSpeed = state.exp2Intensity === 'deras' ? '1.0s' : state.exp2Intensity === 'sedang' ? '1.9s' : '3.0s';
+
+      let drops = '';
+      if (state.exp2Phenomenon === 'hujan') {
+        for (let i = 0; i < dropCount; i++) {
+          const x = 112 + i * 24;
+          const y = 96 + (i % 3) * 10;
+          drops += `<line x1="${x}" y1="${y}" x2="${x - 5}" y2="${y + 15}" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" class="rain-drop" style="animation-duration:${fallDur}; animation-delay:${i * 0.14}s; ${pauseStyle}" />`;
+        }
+      }
+
+      let windLines = '';
+      if (state.exp2Phenomenon === 'angin') {
+        const lineCount = state.exp2Intensity === 'deras' ? 4 : state.exp2Intensity === 'sedang' ? 3 : 2;
+        for (let w = 0; w < lineCount; w++) {
+          const wy = 98 + w * 16;
+          windLines += `<path d="M90 ${wy} Q195 ${wy - 14} 295 ${wy} T435 ${wy - 3}" fill="none" stroke="${w % 2 === 0 ? '#67E8F9' : '#FDE047'}" stroke-width="3.5" stroke-linecap="round" class="wind-line" style="animation-duration:${windSpeed}; animation-delay:${w * 0.25}s; ${pauseStyle}" />`;
+        }
+      }
+
+      const treeTilt = state.exp2Phenomenon === 'angin' ? (state.exp2Intensity === 'deras' ? 'rotate(11deg)' : 'rotate(5deg)') : 'rotate(0deg)';
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-nebula-500 shadow-lg space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-purple-100 text-nebula-600 font-extrabold text-xs px-3 py-1 rounded-full">
+              EKSPERIMEN 2 • SIMULASI FENOMENA BERGERAK
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Simulator Fenomena Alam (Hujan, Angin &amp; Gerhana)
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-nebula-600 text-solar-300 font-display font-bold text-xs sm:text-sm">
+              ${state.exp2Phenomenon.replace('_', ' ').toUpperCase()} (${state.exp2Intensity.toUpperCase()})
+            </span>
+            <button
+              type="button"
+              onclick="toggleExpPause(2)"
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-xs cursor-pointer border-2 border-nebula-400"
+            >
+              ${state.exp2Paused ? '▶ Jalankan Gerak' : '❚❚ Jeda Gerak'}
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-8 space-y-2">
+            <p class="text-xs font-extrabold text-slate-700">Tombol Pemicu Fenomena Alam:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${phens
+                .map(
+                  (ph) => `
+                <button
+                  type="button"
+                  onclick="updateExp2('${ph.id}', '${state.exp2Intensity}')"
+                  style="--glow: rgba(192, 132, 252, 0.9);"
+                  class="btn-stellar shape-diag-tl ${ph.bg} py-2.5 px-3 font-display font-bold text-xs cursor-pointer ${
+                    state.exp2Phenomenon === ph.id ? 'ring-4 ring-slate-950' : 'opacity-90'
+                  }"
+                >
+                  ${ph.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-2">
+            <p class="text-xs font-extrabold text-slate-700">Tombol Tingkat Intensitas:</p>
+            <div class="grid grid-cols-3 gap-2">
+              ${intens
+                .map(
+                  (it) => `
+                <button
+                  type="button"
+                  onclick="updateExp2('${state.exp2Phenomenon}', '${it.id}')"
+                  class="py-2.5 px-2 shape-pill border-2 border-slate-900 font-display font-bold text-xs cursor-pointer transition ${
+                    state.exp2Intensity === it.id ? 'bg-solar-400 text-slate-950' : 'bg-slate-100 text-slate-800'
+                  }"
+                >
+                  ${it.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cosmos-950 rounded-3xl p-4 border-2 border-orbitcyan-400/50">
+          <svg viewBox="0 0 460 205" class="w-full h-auto rounded-2xl" role="img" aria-label="Animasi interaktif fenomena hujan, angin, gerhana Matahari, dan gerhana Bulan">
+            ${generateStarfieldSvg(16, 460, 205)}
+
+            ${
+              state.exp2Phenomenon === 'gerhana_matahari'
+                ? `<!-- Matahari & Bulan Melintas Membentuk Bayangan ke Bumi -->
+                   <circle cx="85" cy="72" r="28" fill="#FACC15" />
+                   <polygon points="105,72 340,154 270,154" fill="#090D16" opacity="0.55" />
+                   <g class="cloud-float" style="${pauseStyle}">
+                     <circle cx="132" cy="74" r="14" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1.5" />
+                     <text x="132" y="54" text-anchor="middle" fill="#FDE047" font-family="Fredoka" font-size="10" font-weight="bold">BULAN</text>
+                   </g>`
+                : state.exp2Phenomenon === 'gerhana_bulan'
+                ? `<!-- Cahaya Matahari Mengarah ke Bumi & Bayangan Bumi Menutupi Bulan -->
+                   <circle cx="62" cy="72" r="24" fill="#FACC15" />
+                   <line x1="88" y1="72" x2="215" y2="72" stroke="#FEF08A" stroke-width="2.5" stroke-dasharray="5 4" />
+                   <circle cx="228" cy="72" r="18" fill="#0EA5E9" />
+                   <polygon points="244,62 390,46 390,98 244,82" fill="#090D16" opacity="0.48" />
+                   <g class="cloud-float" style="${pauseStyle}">
+                     <circle cx="362" cy="72" r="24" fill="#FB923C" stroke="#FED7AA" stroke-width="2" />
+                     <path d="M350 52 A24 24 0 1 0 350 92 A18 18 0 1 1 350 52 Z" fill="#090D16" opacity="0.72" />
+                     <text x="362" y="42" text-anchor="middle" fill="#FDBA74" font-family="Fredoka" font-size="10" font-weight="bold">BULAN</text>
+                   </g>`
+                : `<!-- Awan Mengambang & Fenomena Hujan / Angin -->
+                   <g class="cloud-float" style="${pauseStyle}">
+                     <path d="M108 66 Q135 38 176 56 Q208 42 232 66 Q254 70 248 90 L102 90 Q88 78 108 66 Z" fill="${state.exp2Phenomenon === 'hujan' ? '#CBD5E1' : '#F1F5F9'}" />
+                   </g>
+                   ${drops}
+                   ${windLines}`
+            }
+
+            <!-- Permukaan Bumi & Pohon Merespons Angin / Hujan -->
+            <rect x="0" y="156" width="460" height="49" fill="#065F46" />
+            ${
+              state.exp2Phenomenon === 'hujan'
+                ? `<rect x="0" y="154" width="460" height="6" fill="#38BDF8" opacity="0.75" class="water-seep-anim" style="${pauseStyle}" />`
+                : ''
+            }
+            <g style="transform-box: fill-box; transform-origin: bottom center; transform: ${treeTilt}; transition: transform 0.35s ease;">
+              <rect x="354" y="138" width="8" height="20" rx="2" fill="#78350F" />
+              <circle cx="358" cy="130" r="16" fill="#10B981" />
+              <rect x="392" y="140" width="7" height="18" rx="2" fill="#78350F" />
+              <circle cx="395" cy="133" r="14" fill="#34D399" />
+            </g>
+            <text x="190" y="186" text-anchor="middle" fill="#FEF08A" font-family="Fredoka" font-size="12" font-weight="bold">
+              ${state.exp2Phenomenon.replace('_', ' ').toUpperCase()} • INTENSITAS ${state.exp2Intensity.toUpperCase()}
+            </text>
+          </svg>
+        </div>
+
+        <p class="text-xs sm:text-sm font-bold text-slate-800 bg-purple-50 p-3.5 rounded-2xl border border-nebula-300">
+          ${state.exp2Log}
+        </p>
+      </section>
+      `;
+    }
+
+    function updateExp2(phenId, intensityId) {
+      state.exp2Phenomenon = phenId;
+      state.exp2Intensity = intensityId;
+      state.exp2Paused = false;
+      state.exp2Log = `Fenomena "${phenId.replace('_', ' ')}" pada tingkat "${intensityId}" sedang bergerak dan diamati: perhatikan aliran awan, tetesan/angin, atau bayangan gerhana di layar!`;
+      playSound('scan', 490 + phenId.length * 25);
+      render();
+    }
+
+    // --- EKSPERIMEN 3: SIMULATOR TUTUPAN HUTAN & IKLIM ---
+    function renderExp3ForestClimateSim() {
+      const pct = state.exp3ForestPct;
+      const pauseStyle = state.exp3Paused ? 'animation-play-state: paused;' : '';
+      const carbonAbsorb = pct >= 70 ? 'Tinggi (90%)' : pct >= 45 ? 'Sedang (55%)' : pct <= 20 ? 'Rendah (20%)' : 'Pemulihan (70%)';
+      const floodRisk = pct >= 70 ? 'Rendah (Tanah Menyerap Baik)' : pct >= 45 ? 'Sedang' : 'Tinggi (Air Mudah Melimpas)';
+
+      const treeCount = Math.max(1, Math.round((pct / 100) * 7));
+      const skyFill = pct <= 25 ? '#7C2D12' : pct >= 70 ? '#064E3B' : '#1E3A5F';
+      const groundFill = pct <= 25 ? '#92400E' : '#059669';
+      const showHeatWaves = pct <= 45;
+      const showWaterSeep = pct >= 55;
+
+      let dynamicTrees = '';
+      for (let i = 0; i < 7; i++) {
+        const tx = 44 + i * 54;
+        if (i < treeCount) {
+          const isSapling = pct >= 60 && pct <= 75 && i >= 4;
+          const canopyR = isSapling ? 15 : 23;
+          const canopyY = isSapling ? 128 : 120;
+          const trunkH = isSapling ? 16 : 24;
+          const trunkY = 148 - trunkH;
+          dynamicTrees += `
+            <g class="cloud-float" style="animation-duration:${3.2 + (i % 3) * 0.6}s; ${pauseStyle}">
+              <rect x="${tx - 4}" y="${trunkY}" width="8" height="${trunkH}" rx="2" fill="#78350F" />
+              <circle cx="${tx}" cy="${canopyY}" r="${canopyR}" fill="${isSapling ? '#34D399' : '#10B981'}" stroke="#064E3B" stroke-width="2" />
+            </g>`;
+        } else {
+          // Tunggul kayu pada area yang ditebang
+          dynamicTrees += `
+            <rect x="${tx - 5}" y="136" width="10" height="12" rx="2" fill="#78350F" />
+            <ellipse cx="${tx}" cy="136" rx="6" ry="2.2" fill="#D97706" />`;
+        }
+      }
+
+      let heatSvg = '';
+      if (showHeatWaves) {
+        [95, 215, 335].forEach((hx, idx) => {
+          heatSvg += `<path d="M${hx - 14} 138 Q${hx} 124 ${hx + 14} 138" fill="none" stroke="#FDBA74" stroke-width="3" stroke-linecap="round" class="heat-wave-rise" style="animation-delay:${idx * 0.45}s; ${pauseStyle}" />`;
+        });
+      }
+
+      let waterSvg = '';
+      if (showWaterSeep) {
+        [110, 230, 350].forEach((wx, idx) => {
+          waterSvg += `<path d="M${wx} 152 L${wx} 174 M${wx - 5} 168 L${wx} 175 L${wx + 5} 168" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" class="water-seep-anim" style="animation-delay:${idx * 0.35}s; ${pauseStyle}" />`;
+        });
+      }
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-canopy-500 shadow-lg space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-emerald-100 text-canopy-600 font-extrabold text-xs px-3 py-1 rounded-full">
+              EKSPERIMEN 3 • SIMULASI TUTUPAN HUTAN BERGERAK
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Simulator Tutupan Hutan &amp; Iklim (Deforestasi vs. Reboisasi)
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-4 py-1.5 rounded-full bg-cosmos-900 text-canopy-300 font-display font-bold text-xs sm:text-sm">
+              Tutupan Hutan: ${pct}%
+            </span>
+            <button
+              type="button"
+              onclick="toggleExpPause(3)"
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-xs cursor-pointer border-2 border-canopy-400"
+            >
+              ${state.exp3Paused ? '▶ Jalankan Gerak' : '❚❚ Jeda Gerak'}
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button
+            type="button"
+            onclick="setForestPct(85, 'Hutan Lebat (85%): tajuk pohon rindang menyerap karbon tinggi, air meresap ke tanah, dan udara tetap sejuk.')"
+            style="--glow: rgba(16, 185, 129, 0.92);"
+            class="btn-stellar shape-pill bg-canopy-600 text-white py-2.5 px-3 font-display font-bold text-xs sm:text-sm cursor-pointer ${
+              pct === 85 ? 'ring-4 ring-slate-950' : ''
+            }"
+          >
+            Hutan Lebat (85%)
+          </button>
+
+          <button
+            type="button"
+            onclick="setForestPct(50, 'Penebangan Sebagian (50%): jumlah pohon berkurang sehingga gelombang panas mulai naik dan resapan air menurun.')"
+            style="--glow: rgba(250, 204, 21, 0.92);"
+            class="btn-stellar shape-diag-tl bg-solar-400 text-slate-950 py-2.5 px-3 font-display font-bold text-xs sm:text-sm cursor-pointer ${
+              pct === 50 ? 'ring-4 ring-slate-950' : ''
+            }"
+          >
+            Tebang Sebagian (50%)
+          </button>
+
+          <button
+            type="button"
+            onclick="setForestPct(15, 'Deforestasi Berat (15%): hutan gundul menyisakan tunggul, panas naik ke udara, dan tanah kurang menahan air!')"
+            style="--glow: rgba(244, 63, 94, 0.92);"
+            class="btn-stellar shape-diag-tr bg-rose-600 text-white py-2.5 px-3 font-display font-bold text-xs sm:text-sm cursor-pointer ${
+              pct === 15 ? 'ring-4 ring-slate-950' : ''
+            }"
+          >
+            Deforestasi Berat (15%)
+          </button>
+
+          <button
+            type="button"
+            onclick="setForestPct(70, 'Tanam Kembali / Reboisasi (70%): pohon-pohon baru mulai tumbuh kembali untuk memulihkan iklim dan resapan air.')"
+            style="--glow: rgba(56, 189, 248, 0.92);"
+            class="btn-stellar shape-capsule bg-orbitcyan-500 text-slate-950 py-2.5 px-3 font-display font-bold text-xs sm:text-sm cursor-pointer ${
+              pct === 70 ? 'ring-4 ring-slate-950' : ''
+            }"
+          >
+            Tanam Kembali (70%)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-cosmos-950 p-3 rounded-3xl border-2 border-canopy-400/50">
+            <svg viewBox="0 0 420 205" class="w-full h-auto rounded-2xl" role="img" aria-label="Simulasi animasi tutupan hutan, gelombang panas, dan resapan air">
+              <rect x="0" y="0" width="420" height="148" fill="${skyFill}" />
+              <circle cx="372" cy="36" r="20" fill="${pct <= 25 ? '#F97316' : '#FACC15'}" class="sun-pulse-ring" style="${pauseStyle}" />
+              <g class="cloud-float" style="${pauseStyle}">
+                <path d="M56 38 Q76 22 102 34 Q122 28 134 42 L56 42 Z" fill="#F8FAFC" opacity="${pct <= 25 ? '0.4' : '0.85'}" />
+              </g>
+              ${dynamicTrees}
+              ${heatSvg}
+              <rect x="0" y="148" width="420" height="57" fill="${groundFill}" />
+              ${waterSvg}
+              <text x="210" y="194" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-size="11.5" font-weight="bold">
+                ${showHeatWaves ? 'PANAS NAIK (TUTUPAN POHON BERKURANG)' : 'RESAPAN AIR & PENYERAPAN KARBON AKTIF'}
+              </text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-emerald-50 border-2 border-canopy-400 rounded-2xl p-3.5">
+                <p class="text-xs font-extrabold text-canopy-600">Penyerapan Karbon</p>
+                <p class="font-display font-bold text-lg text-slate-900">${carbonAbsorb}</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-solar-400 rounded-2xl p-3.5">
+                <p class="text-xs font-extrabold text-amber-800">Risiko Limpasan Air</p>
+                <p class="font-display font-bold text-lg text-slate-900">${floodRisk}</p>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 bg-slate-100 p-3.5 rounded-2xl border border-slate-300">
+              ${state.exp3ActionMsg}
+            </p>
+          </div>
+        </div>
+      </section>
+      `;
+    }
+
+    function toggleExpPause(expNum) {
+      if (expNum === 1) state.exp1Paused = !state.exp1Paused;
+      if (expNum === 2) state.exp2Paused = !state.exp2Paused;
+      if (expNum === 3) state.exp3Paused = !state.exp3Paused;
+      playSound('click', 520);
+      render();
+    }
+
+    function setForestPct(pct, msg) {
+      state.exp3ForestPct = pct;
+      state.exp3ActionMsg = msg;
+      state.exp3Paused = false;
+      playSound(pct <= 20 ? 'wrong' : 'scan', pct <= 20 ? 270 : 580);
+      render();
+    }
+
+    // =======================================================================
+    // 13. HALAMAN 8: ARENA PERMAINAN (3 GAME BERPOIN)
+    // =======================================================================
+    const G1_ITEMS = [
+      {
+        clue: 'Planet bercincin yang terkenal dengan cincin es dan batuan yang megah:',
+        choices: ['Saturnus', 'Merkurius', 'Mars'],
+        ans: 0,
+      },
+      {
+        clue: 'Planet ketiga dari Matahari yang memiliki air, atmosfer pelindung, dan hutan:',
+        choices: ['Venus', 'Bumi', 'Neptunus'],
+        ans: 1,
+      },
+      {
+        clue: 'Planet yang paling dekat dengan Matahari dan berukuran paling kecil di tata surya:',
+        choices: ['Jupiter', 'Uranus', 'Merkurius'],
+        ans: 2,
+      },
+    ];
+
+    const G2_ITEMS = [
+      {
+        clue: 'Terjadi ketika Bulan berada di antara Matahari dan Bumi sehingga bayangan Bulan jatuh ke Bumi:',
+        choices: ['Gerhana Matahari', 'Hujan Es', 'Angin Darat'],
+        ans: 0,
+      },
+      {
+        clue: 'Gerak Bumi pada porosnya (~24 jam) menyebabkan peristiwa apa?',
+        choices: ['Pergantian siang dan malam', 'Orbit planet terjauh', 'Hilangnya hutan hujan'],
+        ans: 0,
+      },
+      {
+        clue: 'Uap air yang naik dan mendingin menjadi titik-titik air di awan lalu jatuh ke Bumi disebut:',
+        choices: ['Hujan', 'Gerhana', 'Rotasi'],
+        ans: 0,
+      },
+    ];
+
+    const G3_ITEMS = [
+      {
+        clue: 'Apa dampak utama deforestasi (pembukaan hutan secara luas) terhadap iklim?',
+        choices: [
+          'Penyerapan karbon berkurang dan suhu udara cenderung lebih panas',
+          'Semua planet berhenti berputar',
+          'Siang hari hilang selamanya',
+        ],
+        ans: 0,
+      },
+      {
+        clue: 'Tindakan paling tepat untuk memulihkan lahan yang mengalami deforestasi adalah:',
+        choices: [
+          'Reboisasi (menanam kembali pohon) dan menjaga kelestarian hutan',
+          'Membakar semak dan pohon tanpa kendali',
+          'Menebang hutan di tepi sungai',
+        ],
+        ans: 0,
+      },
+      {
+        clue: 'Mengapa hutan lebat membantu mengurangi risiko banjir saat hujan turun?',
+        choices: [
+          'Akar pohon dan lapisan tanah hutan membantu menyerap serta menahan air hujan',
+          'Pohon menghentikan Matahari bersinar',
+          'Hutan mengubah air menjadi batu',
+        ],
+        ans: 0,
+      },
+    ];
+
+    function renderGameArena() {
+      return `
+      <div class="space-y-8">
+        <div class="bg-gradient-to-r from-solar-500 via-nebula-600 to-orbitcyan-600 text-white rounded-3xl p-6 sm:p-8 border-3 border-solar-300 shadow-xl">
+          <span class="inline-block bg-cosmos-950 text-solar-300 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            ARENA PERMAINAN • 3 GAME BERPOIN
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Arena Permainan Tata Surya, Alam &amp; Iklim
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Kumpulkan poin dari ketiga permainan interaktif dengan memilih jawaban yang paling tepat!
+          </p>
+        </div>
+
+        ${renderSingleGame('GAME 1', 'Pindai Orbit & Planet', 'g1', G1_ITEMS, 'bg-orbitcyan-500 text-slate-950', 'rgba(56, 189, 248, 0.92)')}
+        ${renderSingleGame('GAME 2', 'Tanggap Fenomena Alam!', 'g2', G2_ITEMS, 'bg-nebula-600 text-white', 'rgba(192, 132, 252, 0.92)')}
+        ${renderSingleGame('GAME 3', 'Selamatkan Iklim dari Deforestasi!', 'g3', G3_ITEMS, 'bg-canopy-500 text-slate-950', 'rgba(52, 211, 153, 0.92)')}
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.88);"
+            class="btn-stellar shape-diag-tl bg-orbitcyan-500 text-slate-950 font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            KEMBALI KE MARKAS
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('quiz')"
+            style="--glow: rgba(250, 204, 21, 0.95);"
+            class="btn-stellar shape-pill bg-solar-400 text-slate-950 font-display font-bold px-7 py-3 cursor-pointer"
+          >
+            Lanjut ke Tes Lencana ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    function renderSingleGame(tag, title, key, list, badgeCls, glowCol) {
+      const g = state[key];
+      const maxScore = list.length * 10;
+      const done = g.round >= list.length;
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-slate-800 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block ${badgeCls} font-extrabold text-xs px-3 py-1 rounded-full border border-slate-900">
+              ${tag}
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              ${title}
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="bg-cosmos-900 text-solar-300 font-display font-bold px-4 py-1.5 rounded-full border-2 border-slate-900">
+              Skor: ${g.score} / ${maxScore}
+            </span>
+            <button
+              type="button"
+              onclick="resetGame('${key}')"
+              class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3 py-2 rounded-xl border-2 border-slate-400 cursor-pointer"
+            >
+              Ulangi
+            </button>
+          </div>
+        </div>
+
+        ${
+          done
+            ? `<div class="bg-emerald-50 border-2 border-canopy-500 rounded-3xl p-6 text-center space-y-3">
+                <h4 class="font-display font-bold text-2xl text-canopy-600">Selesai! Skor ${title}: ${g.score} / ${maxScore}</h4>
+                <p class="text-sm font-bold text-slate-700">Hebat sekali! Kamu sudah menyelesaikan seluruh ronde pada permainan ini.</p>
+                <button
+                  type="button"
+                  onclick="resetGame('${key}')"
+                  style="--glow: ${glowCol};"
+                  class="btn-stellar shape-pill ${badgeCls} font-display font-bold px-6 py-2.5 cursor-pointer"
+                >
+                  Mainkan Lagi
+                </button>
+              </div>`
+            : `<div class="space-y-4">
+                <div class="bg-sky-50 border-2 border-orbitcyan-300 rounded-2xl p-4">
+                  <span class="text-xs font-extrabold uppercase text-orbitcyan-600">Ronde ${g.round + 1} dari ${list.length}</span>
+                  <p class="font-display font-bold text-lg sm:text-xl text-slate-900 mt-1">${list[g.round].clue}</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  ${list[g.round].choices
+                    .map(
+                      (c, idx) => `
+                    <button
+                      type="button"
+                      onclick="answerGame('${key}', ${idx})"
+                      style="--glow: ${glowCol};"
+                      class="btn-stellar shape-diag-tl bg-cosmos-900 hover:bg-cosmos-800 text-white p-4 font-display font-bold text-sm sm:text-base text-center cursor-pointer"
+                    >
+                      ${c}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                ${
+                  g.answered
+                    ? `<div class="rounded-2xl p-4 border-2 flex flex-wrap items-center justify-between gap-3 ${
+                        g.ok ? 'bg-emerald-50 border-canopy-500 text-slate-900' : 'bg-rose-50 border-rose-400 text-slate-900'
+                      }">
+                        <p class="font-bold text-sm">${g.feedback}</p>
+                        <button
+                          type="button"
+                          onclick="nextGameRound('${key}')"
+                          class="bg-cosmos-950 text-solar-300 font-display font-bold text-sm px-4 py-2 rounded-xl cursor-pointer"
+                        >
+                          Ronde Berikutnya ➔
+                        </button>
+                      </div>`
+                    : ''
+                }
+              </div>`
+        }
+      </section>
+      `;
+    }
+
+    function answerGame(key, idx) {
+      const g = state[key];
+      if (g.answered) return;
+      const list = key === 'g1' ? G1_ITEMS : key === 'g2' ? G2_ITEMS : G3_ITEMS;
+      const item = list[g.round];
+      g.answered = true;
+      if (idx === item.ans) {
+        g.score += 10;
+        g.ok = true;
+        g.feedback = `Tepat! Jawaban "${item.choices[idx]}" benar (+10 Poin).`;
+        playSound('correct');
+      } else {
+        g.ok = false;
+        g.feedback = `Belum tepat! Jawaban yang sesuai adalah "${item.choices[item.ans]}".`;
+        playSound('wrong');
+      }
+      render();
+    }
+
+    function nextGameRound(key) {
+      const list = key === 'g1' ? G1_ITEMS : key === 'g2' ? G2_ITEMS : G3_ITEMS;
+      state[key].round += 1;
+      state[key].answered = false;
+      state[key].feedback = '';
+      playSound(state[key].round >= list.length ? 'victory' : 'click');
+      render();
+    }
+
+    function resetGame(key) {
+      state[key] = { round: 0, score: 0, answered: false, ok: false, feedback: '' };
+      playSound('click');
+      render();
+    }
+
+    // =======================================================================
+    // 14. HALAMAN 9: TES LENCANA (10 SOAL PILIHAN GANDA)
+    // =======================================================================
+    function renderBadgeQuiz() {
+      const answeredCount = Object.keys(state.quiz.answers).length;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (state.quiz.answers[idx] === q.correct) score += 10;
+      });
+
+      let summaryCard = '';
+      if (state.quiz.submitted) {
+        let tier = 'Perlu Eksplorasi Lagi';
+        let tierStyle = 'bg-solar-400 text-slate-950';
+        if (score >= 90) {
+          tier = 'Penjelajah Kosmik & Hutan Utama';
+          tierStyle = 'bg-solar-300 text-slate-950';
+        } else if (score >= 70) {
+          tier = 'Penjaga Iklim & Tata Surya Hebat';
+          tierStyle = 'bg-canopy-400 text-slate-950';
+        }
+
+        summaryCard = `
+        <div class="bg-gradient-to-r from-cosmos-900 via-nebula-600 to-canopy-600 text-white rounded-3xl p-6 border-3 border-solar-400 shadow-xl space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-solar-300">HASIL TES LENCANA</p>
+              <h3 class="font-display font-bold text-3xl sm:text-4xl">Skor Kamu: ${score} / 100</h3>
+            </div>
+            <span class="font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-2 border-slate-950 ${tierStyle}">
+              ${tier}
+            </span>
+          </div>
+          <p class="font-bold text-sm text-white/95">
+            Jawaban benar: ${score / 10} dari ${QUIZ_QUESTIONS.length} soal.
+          </p>
+        </div>`;
+      }
+
+      return `
+      <div class="space-y-6">
+        <div class="bg-white rounded-3xl p-6 border-3 border-solar-400 shadow-md flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block bg-solar-300 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full">
+              EVALUASI • 10 SOAL PILIHAN GANDA
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-1">
+              Tes Lencana Penjelajah
+            </h2>
+            <p class="text-sm font-bold text-slate-600 mt-1">
+              Pilih jawaban A, B, C, atau D untuk setiap soal tentang tata surya, fenomena alam, dan deforestasi.
+            </p>
+          </div>
+          <div class="bg-sky-50 border-2 border-orbitcyan-400 rounded-2xl px-4 py-2 text-center">
+            <p class="text-xs font-extrabold text-slate-600">Terjawab</p>
+            <p class="font-display font-bold text-xl text-orbitcyan-600">${answeredCount} / ${QUIZ_QUESTIONS.length}</p>
+          </div>
+        </div>
+
+        ${summaryCard}
+
+        <div class="space-y-4">
+          ${QUIZ_QUESTIONS.map((item, idx) => {
+            const chosen = state.quiz.answers[idx];
+            const right = chosen === item.correct;
+            return `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-3 border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-cosmos-900 text-solar-300 font-display font-bold flex items-center justify-center shrink-0">
+                  ${idx + 1}
+                </span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">
+                  ${item.q}
+                </h3>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-12">
+                ${['A', 'B', 'C', 'D']
+                  .map((letter) => {
+                    const isSel = chosen === letter;
+                    let cls = 'bg-slate-50 hover:bg-sky-50 text-slate-800 border-slate-300';
+                    if (isSel) {
+                      cls = 'bg-orbitcyan-500 text-slate-950 border-slate-950 shadow-[0_0_12px_rgba(56,189,248,0.85)]';
+                    }
+                    if (state.quiz.submitted) {
+                      if (letter === item.correct) {
+                        cls = 'bg-canopy-500 text-slate-950 border-slate-950 ring-2 ring-canopy-600';
+                      } else if (isSel && letter !== item.correct) {
+                        cls = 'bg-rose-600 text-white border-slate-950';
+                      }
+                    }
+
+                    return `
+                    <button
+                      type="button"
+                      onclick="pickQuizAnswer(${idx}, '${letter}')"
+                      class="p-3 rounded-2xl border-2 font-bold text-sm text-left flex items-center gap-2.5 cursor-pointer transition ${cls}"
+                    >
+                      <span class="w-7 h-7 rounded-lg bg-black/10 border border-current flex items-center justify-center font-display font-bold shrink-0">
+                        ${letter}
+                      </span>
+                      <span>${item.options[letter]}</span>
+                    </button>
+                  `;
+                  })
+                  .join('')}
+              </div>
+
+              ${
+                chosen
+                  ? `<div class="pl-0 sm:pl-12 pt-1">
+                      <p class="text-xs sm:text-sm font-bold p-3 rounded-2xl border ${
+                        right
+                          ? 'bg-emerald-50 border-canopy-500 text-canopy-600'
+                          : 'bg-amber-50 border-solar-400 text-slate-800'
+                      }">
+                        ${right ? 'Benar! ' : `Kurang tepat (Jawaban benar: ${item.correct}). `}${item.explain}
+                      </p>
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+          }).join('')}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.88);"
+            class="btn-stellar shape-diag-tl bg-orbitcyan-500 text-slate-950 font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            KEMBALI KE MARKAS
+          </button>
+
+          <div class="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="resetQuiz()"
+              style="--glow: rgba(192, 132, 252, 0.92);"
+              class="btn-stellar shape-diag-tr bg-nebula-600 text-white font-display font-bold px-5 py-3 cursor-pointer"
+            >
+              ULANGI TES
+            </button>
+            <button
+              type="button"
+              onclick="submitQuiz()"
+              style="--glow: rgba(250, 204, 21, 0.95);"
+              class="btn-stellar shape-pill bg-solar-400 text-slate-950 font-display font-bold px-6 py-3 cursor-pointer"
+            >
+              HITUNG SKOR LENCANA
+            </button>
+          </div>
+        </div>
+      </div>
+      `;
+    }
+
+    function pickQuizAnswer(idx, letter) {
+      state.quiz.answers[idx] = letter;
+      const isOk = QUIZ_QUESTIONS[idx].correct === letter;
+      playSound(isOk ? 'correct' : 'wrong');
+      render();
+    }
+
+    function submitQuiz() {
+      state.quiz.submitted = true;
+      playSound('victory');
+      render();
+      showToast('Skor Tes Lencana berhasil dihitung!');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      state.quiz.answers = {};
+      state.quiz.submitted = false;
+      playSound('click');
+      render();
+      showToast('Tes Lencana diulang dari awal.');
+    }
+
+    // =======================================================================
+    // 14B. HALAMAN PROFIL PENGEMBANG
+    // =======================================================================
+    function renderDeveloper() {
+      return `
+      <div class="space-y-6">
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border-3 border-nebula-500 shadow-lg space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b-2 border-slate-100">
+            <div>
+              <span class="inline-block bg-purple-100 text-nebula-600 font-extrabold text-xs px-3 py-1 rounded-full">
+                TIM PENGEMBANG MPI
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-1">
+                Profil Pengembang
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('closing')"
+              style="--glow: rgba(250, 204, 21, 0.9);"
+              class="btn-stellar shape-pill bg-solar-400 text-slate-950 font-display font-bold text-xs sm:text-sm px-4 py-2.5 cursor-pointer self-start sm:self-auto"
+            >
+              Ke Halaman Penutup
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-sky-50 border-2 border-orbitcyan-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-orbitcyan-600">Nama</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">Jasmine Azahra Syifa</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-solar-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-amber-800">NPM</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">25144600013</p>
+            </div>
+            <div class="bg-purple-50 border-2 border-nebula-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-nebula-600">Kelas</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">A6-25</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.88);"
+            class="btn-stellar shape-diag-tl bg-orbitcyan-500 text-slate-950 font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            KEMBALI KE MARKAS
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('closing')"
+            style="--glow: rgba(52, 211, 153, 0.92);"
+            class="btn-stellar shape-pill bg-canopy-500 text-slate-950 font-display font-bold px-7 py-3 cursor-pointer"
+          >
+            Lanjut ke Halaman Penutup ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 15. HALAMAN 10: HALAMAN PENUTUP & PROFIL PENGEMBANG
+    // =======================================================================
+    function renderClosing() {
+      return `
+      <div class="space-y-7">
+        <section class="bg-gradient-to-br from-orbitcyan-400 via-nebula-500 to-canopy-500 rounded-[30px] p-1.5 shadow-2xl">
+          <div class="bg-cosmos-900 text-white rounded-[25px] p-6 sm:p-8 md:p-10 text-center space-y-6">
+            <div class="inline-flex items-center gap-2 bg-cosmos-800 text-solar-300 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-solar-400">
+              <span class="beacon-led" style="background:#34D399; box-shadow:0 0 8px #6EE7B7;"></span>
+              <span>EKSPLORASI SELESAI</span>
+            </div>
+
+            <h2 class="font-display font-bold text-2xl sm:text-4xl md:text-5xl text-white leading-tight max-w-4xl mx-auto">
+              LUAR BIASA! PETUALANGAN ANGKASA, FENOMENA ALAM &amp; PENYELAMATAN IKLIM TUNTAS!
+            </h2>
+
+            <p class="max-w-2xl mx-auto text-slate-200 font-bold text-sm sm:text-lg">
+              Kamu telah membedah orbit tata surya, mengamati fenomena alam, menguji dampak deforestasi pada iklim, memainkan 3 game seru, dan menyelesaikan Tes Lencana!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center max-w-4xl mx-auto pt-1">
+              <div class="bg-cosmos-800 border-2 border-solar-400/70 rounded-3xl p-4">
+                ${svgTrophyBadge()}
+                <p class="font-display font-bold text-lg text-solar-300 mt-1">Lencana Penjelajah Kosmik &amp; Hutan</p>
+              </div>
+              <div class="bg-cosmos-800 border-2 border-canopy-400/70 rounded-3xl p-4">
+                ${svgForestComparison('dense')}
+                <p class="font-display font-bold text-lg text-canopy-300 mt-2">Bumi Lestari &amp; Berhutan Rimbun</p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="navigateTo('menu')"
+                style="--glow: rgba(250, 204, 21, 0.98);"
+                class="btn-stellar btn-pulse shape-pill inline-flex items-center gap-3 bg-gradient-to-r from-solar-400 via-solar-300 to-canopy-400 text-slate-950 font-display font-bold text-lg sm:text-xl px-8 py-4 cursor-pointer"
+              >
+                <span class="beacon-led" style="background:#7E22CE; box-shadow:0 0 8px #C084FC;"></span>
+                <span>KEMBALI KE MARKAS UTAMA</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFIL PENGEMBANG -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border-3 border-nebula-500 shadow-lg">
+          <div class="pb-4 border-b-2 border-slate-100">
+            <span class="inline-block bg-purple-100 text-nebula-600 font-extrabold text-xs px-3 py-1 rounded-full">
+              IDENTITAS PENGEMBANG
+            </span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1">
+              Profil Pengembang
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5">
+            <div class="bg-sky-50 border-2 border-orbitcyan-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-orbitcyan-600">Nama</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">Jasmine Azahra Syifa</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-solar-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-amber-800">NPM</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">25144600013</p>
+            </div>
+            <div class="bg-purple-50 border-2 border-nebula-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-nebula-600">Kelas</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">A6-25</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 16. INISIALISASI APLIKASI
+    // =======================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
